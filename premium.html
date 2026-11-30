@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Tizón Premium</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* Concepto: la carta y el letrero de un asadero de barrio. Foto y video mandan; un amarillo de aviso como único acento; tipografía ancha de letrero. Un solo tema a propósito. */
+:root{
+  --char:#121110;
+  --char-2:#1c1a18;
+  --paper:#f1eee8;
+  --ink:#1a1714;
+  --muted:#6f675e;
+  --sign:#f5b700;
+  --rule:#d9d3c9;
+  --wa:#1fb855;
+  --f:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.55;overflow-x:clip}
+html{overflow-x:clip}
+img{display:block}
+.g{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.max{max-width:1240px;margin:0 auto}
+.wide{font-stretch:125%;font-weight:850;text-transform:uppercase;letter-spacing:-.01em;line-height:.9;text-wrap:balance}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sign);outline-offset:3px}
+
+/* ---------- HERO: video que avanza con el scroll ---------- */
+.hero{position:relative;height:100vh;height:100svh;background:var(--char);color:#fff;overflow:hidden}
+#film{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 45%,rgba(0,0,0,.78) 100%);pointer-events:none}
+.bar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+.logo{font-stretch:125%;font-weight:900;font-size:20px;letter-spacing:.02em;text-transform:uppercase;color:#fff;text-decoration:none}
+.logo small{display:block;font-stretch:100%;font-weight:500;font-size:11px;letter-spacing:.2em;opacity:.75}
+.open{font-size:13px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);padding:7px 12px;border-radius:99px;backdrop-filter:blur(6px)}
+.open i{width:8px;height:8px;border-radius:50%;background:#45d36f;display:block}
+.hero-copy{position:absolute;z-index:3;left:0;right:0;bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 36px);display:grid;gap:18px}
+.hero h1{font-size:clamp(2.4rem,7vw,6.6rem);margin:0;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--sign)}
+.hero-sub{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.hero-sub p{margin:0;max-width:36ch;color:rgba(255,255,255,.85)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;text-decoration:none;border-radius:999px;padding:15px 24px;transition:transform .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa svg{width:20px;height:20px}
+.btn-line{border:1.5px solid currentColor;color:inherit}
+.progress{position:absolute;z-index:3;right:max(16px,env(safe-area-inset-right,0px));top:50%;translate:0 -50%;writing-mode:vertical-rl;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+
+/* ---------- Franja tipo aviso ---------- */
+.strip{background:var(--sign);color:var(--ink);overflow:hidden;white-space:nowrap;padding-block:14px;border-block:2px solid var(--ink)}
+.strip-in{display:inline-flex;gap:48px;font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(1rem,2.4vw,1.5rem);will-change:transform}
+.strip-in span::after{content:"●";margin-left:48px;font-size:.6em;vertical-align:middle}
+
+/* ---------- La casa ---------- */
+.house{padding-block:clamp(4rem,10vw,8rem)}
+.house-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:end}
+.house-photo{overflow:hidden;border-radius:4px;aspect-ratio:4/5;max-width:100%}
+.house-photo img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.house h2{font-size:clamp(2.4rem,6vw,5rem);margin:0 0 1.2rem}
+.house p{color:var(--muted);max-width:42ch;margin:0 0 1.6rem}
+.specs{display:grid;gap:0;border-top:1.5px solid var(--ink)}
+.specs div{display:flex;justify-content:space-between;gap:1rem;padding-block:12px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0;font-weight:700}
+
+/* ---------- Carta ---------- */
+.carta{background:var(--char);color:#fff;padding-block:clamp(4rem,10vw,7rem)}
+.carta-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:2.5rem}
+.carta h2{font-size:clamp(2.6rem,8vw,6.5rem);margin:0}
+.carta-head p{margin:0;color:rgba(255,255,255,.6);max-width:30ch}
+.carta-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.plate-view{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);aspect-ratio:1/1;border-radius:4px;overflow:hidden;background:var(--char-2);max-width:100%}
+.plate-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .5s ease,transform .9s ease}
+.plate-view img.on{opacity:1;transform:scale(1)}
+.dishes{list-style:none;margin:0;padding:0;min-width:0}
+.dish{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding-block:26px;border-top:1px solid rgba(255,255,255,.16);opacity:.45;transition:opacity .35s ease}
+.dish.on{opacity:1}
+.dish h3{margin:0;font-stretch:115%;font-weight:800;font-size:clamp(1.4rem,3vw,2rem);text-transform:uppercase;line-height:1}
+.dish .p{font-weight:800;font-size:clamp(1.3rem,2.6vw,1.8rem);font-variant-numeric:tabular-nums;color:var(--sign)}
+.dish p{grid-column:1/-1;margin:0;color:rgba(255,255,255,.65);font-size:15px;max-width:44ch}
+.dish .thumb{display:none}
+
+/* ---------- Reseñas ---------- */
+.reviews{padding-block:clamp(4rem,9vw,7rem)}
+.rev-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:2.5rem}
+.rev-head .score{font-stretch:125%;font-weight:900;font-size:clamp(3.5rem,9vw,6rem);line-height:1;font-variant-numeric:tabular-nums}
+.stars{color:var(--sign);letter-spacing:2px;font-size:20px;-webkit-text-stroke:.5px var(--ink)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,2.5rem)}
+.rev{border-top:1.5px solid var(--ink);padding-top:1rem;display:grid;gap:.8rem;align-content:start}
+.rev blockquote{margin:0;font-size:1.15rem;line-height:1.45}
+.rev cite{font-style:normal;color:var(--muted);font-size:14px}
+.example{font-size:12px;color:var(--muted);margin-top:1.5rem}
+
+/* ---------- Cierre ---------- */
+.final{position:relative;color:#fff;overflow:hidden;background:var(--char)}
+.final img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;opacity:.55;will-change:transform}
+.final-in{position:relative;padding-block:clamp(5rem,14vw,10rem);display:grid;gap:2rem}
+.final h2{font-size:clamp(2.8rem,9vw,7.5rem);margin:0}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;border-top:1px solid rgba(255,255,255,.3);padding-top:1.5rem}
+.info div{display:grid;gap:4px;min-width:0}
+.info span{color:rgba(255,255,255,.65);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.info b{font-weight:600;font-variant-numeric:tabular-nums}
+footer{background:var(--char);color:rgba(255,255,255,.5);font-size:12px;padding-block:1.5rem calc(env(safe-area-inset-bottom,0px) + 90px)}
+
+.fab{position:fixed;z-index:20;right:max(16px,calc(env(safe-area-inset-right,0px) + 16px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+/* ---------- Premium: idioma, reservas, QR, video ambiente ---------- */
+.bar-r{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.5);border-radius:99px;overflow:hidden;background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.lang button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;color:#fff;background:none;border:0;padding:7px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--sign);color:var(--ink)}
+.book{background:var(--sign);padding-block:clamp(4rem,9vw,7rem);border-block:2px solid var(--ink)}
+.book-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.book h2{font-size:clamp(2.4rem,7vw,5.5rem);margin:0 0 1rem}
+.book p{margin:0;max-width:38ch}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.field input,.field select{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);width:100%}
+.field input:focus-visible,.field select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.book .btn-wa{justify-content:center;grid-column:1/-1}
+.qr{padding-block:clamp(4rem,9vw,7rem)}
+.qr-grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.qr-card{background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:20px;display:grid;gap:12px;justify-items:center;width:max-content;max-width:100%}
+.qr-card b{font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:18px}
+.qr-card span{font-size:12px;color:var(--muted)}
+#qr img,#qr canvas{display:block}
+.qr h2{font-size:clamp(2.2rem,6vw,4.5rem);margin:0 0 1rem}
+.qr p{color:var(--muted);max-width:42ch;margin:0}
+.final video{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;opacity:.55;will-change:transform}
+.tier{position:fixed;z-index:20;left:max(16px,calc(env(safe-area-inset-left,0px) + 16px));bottom:calc(env(safe-area-inset-bottom,0px) + 22px);background:var(--ink);color:var(--sign);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:99px}
+
+@media (max-width:820px){
+  .book-grid,.qr-grid{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr}
+  .open{display:none}
+  .house-grid,.carta-grid{grid-template-columns:1fr}
+  .plate-view{display:none}
+  .dish{grid-template-columns:88px 1fr auto;align-items:center}
+  .dish .thumb{display:block;grid-row:1/3;width:88px;height:88px;object-fit:cover;border-radius:4px}
+  .dish p{grid-column:2/-1}
+  .dish{opacity:1}
+  .rev-grid{grid-template-columns:1fr}
+  .info{grid-template-columns:1fr}
+  .progress{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .plate-view img,.dish{transition:none}
+}
+</style>
+
+<header class="hero" id="hero">
+  <canvas id="film" aria-label="Pollos asándose sobre brasas de leña"></canvas>
+  <div class="bar g">
+    <a class="logo" href="#hero">Tizón<small>Asadero · Piedecuesta</small></a>
+    <div class="bar-r">
+      <div class="open" data-en="&lt;i&gt;&lt;/i&gt;Open · until 10 p.m."><i></i>Abierto · hasta 10 p. m.</div>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" id="lang-es" aria-pressed="true">ES</button>
+        <button type="button" id="lang-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true">Brasa <span id="prog">00</span>%</div>
+  <div class="hero-copy g">
+    <h1 class="wide" id="h1" data-en="Wood-fire<br>&lt;em&gt;roast chicken&lt;/em&gt;">Pollo a la<br><em>brasa de leña</em></h1>
+    <div class="hero-sub">
+      <a class="btn btn-wa" href="https://wa.me/573000000000?text=Hola%2C%20quiero%20pedir%20un%20pollo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.4Z"/></svg>
+        <span data-en="Order delivery">Pedir a domicilio</span>
+      </a>
+      <p data-en="Chickens marinated overnight and slow-roasted over orange-wood fire. Since 2009.">Pollos marinados desde la noche anterior y asados despacio sobre leña de naranjo. Desde 2009.</p>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-label="Domicilios en Piedecuesta, Floridablanca y Girón">
+  <div class="strip-in" id="strip">
+    <span>Domicilios en Piedecuesta</span><span>Floridablanca</span><span>Girón</span><span>Pollo entero $38.000</span>
+    <span>Domicilios en Piedecuesta</span><span>Floridablanca</span><span>Girón</span><span>Pollo entero $38.000</span>
+  </div>
+</div>
+
+<section class="house g">
+  <div class="max house-grid">
+    <div class="house-photo"><img id="housePic" src="img/horno.webp" alt="Pollos dorándose en el asador del local" loading="lazy"></div>
+    <div>
+      <div class="kicker" style="color:var(--muted);margin-bottom:1rem">La casa</div>
+      <h2 class="wide" data-en="No rush since 2009">Sin afán desde 2009</h2>
+      <p data-en="Each chicken is marinated the night before and goes on the spit at 9 a.m. It comes out with crackling skin and juicy meat.">El pollo se marina la noche anterior y entra al asador a las 9 de la mañana. Cuando sale, la piel cruje y por dentro sigue jugoso.</p>
+      <dl class="specs">
+        <div><dt>Marinado</dt><dd>12 horas</dd></div>
+        <div><dt>Leña</dt><dd>Naranjo y carbón</dd></div>
+        <div><dt>Tiempo en el asador</dt><dd>90 min</dd></div>
+        <div><dt>Pollos cada sábado</dt><dd>+300</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="carta g" id="carta">
+  <div class="max">
+    <div class="carta-head">
+      <h2 class="wide" data-en="The menu">La carta</h2>
+      <p data-en="Everything comes with boiled potatoes, cassava, arepa and our house ají.">Todo sale con papa salada, yuca, arepa y el ají de la casa.</p>
+    </div>
+    <div class="carta-grid">
+      <div class="plate-view" id="plateView">
+        <img class="on" src="img/pinzas.webp" alt="Pollo entero recién salido del asador" data-k="0">
+        <img src="img/corte.webp" alt="Medio pollo cortado en la tabla" data-k="1" loading="lazy">
+        <img src="img/alitas.webp" alt="Alitas a la brasa con papas" data-k="2" loading="lazy">
+        <img src="img/humo.webp" alt="Presas en la parrilla con humo" data-k="3" loading="lazy">
+        <img src="img/parrilla.webp" alt="Combo familiar en la parrilla" data-k="4" loading="lazy">
+      </div>
+      <ul class="dishes" id="dishes">
+        <li class="dish on" data-k="0"><img class="thumb" src="img/pinzas.webp" alt="" loading="lazy"><h3 data-en="Whole chicken">Pollo entero</h3><span class="p">$38.000</span><p data-en="Our classic. Feeds 4, with all the sides.">El de siempre. Para 4 personas, con todos los acompañantes.</p></li>
+        <li class="dish" data-k="1"><img class="thumb" src="img/corte.webp" alt="" loading="lazy"><h3 data-en="Half chicken">Medio pollo</h3><span class="p">$21.000</span><p data-en="For two. Breast or leg, carved the way you like.">Para dos. Pide pecho o pernil y te lo cortamos al gusto.</p></li>
+        <li class="dish" data-k="2"><img class="thumb" src="img/alitas.webp" alt="" loading="lazy"><h3 data-en="Fire-grilled wings">Alitas a la brasa</h3><span class="p">$24.000</span><p data-en="12 wings with panela BBQ sauce and fries.">12 alitas con salsa BBQ de panela y papas a la francesa.</p></li>
+        <li class="dish" data-k="3"><img class="thumb" src="img/humo.webp" alt="" loading="lazy"><h3 data-en="Tizón platter">Picada Tizón</h3><span class="p">$45.000</span><p data-en="Chicken, Santander chorizo, cured beef, cassava and creole potatoes.">Presas, chorizo santandereano, carne oreada, yuca y papa criolla.</p></li>
+        <li class="dish" data-k="4"><img class="thumb" src="img/parrilla.webp" alt="" loading="lazy"><h3 data-en="Family combo">Combo familiar</h3><span class="p">$62.000</span><p data-en="Whole chicken, fries, house salad and a 1.5 L soda.">Pollo entero, papas, ensalada de la casa y gaseosa de 1,5 L.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="reviews g">
+  <div class="max">
+    <div class="rev-head">
+      <div class="score">4,8</div>
+      <div><div class="stars" aria-label="4,8 de 5 estrellas">★★★★★</div><div style="color:var(--muted);font-size:14px">en Google Maps</div></div>
+    </div>
+    <div class="rev-grid">
+      <figure class="rev" style="margin:0"><blockquote>“El mejor pollo de Piedecuesta. La piel crocante y el ají es otra cosa. Vamos cada domingo.”</blockquote><cite>Cliente en Google</cite></figure>
+      <figure class="rev" style="margin:0"><blockquote>“Pedí por WhatsApp y en 30 minutos estaba en la casa, todavía caliente.”</blockquote><cite>Cliente en Google</cite></figure>
+      <figure class="rev" style="margin:0"><blockquote>“Atención rápida y buenas porciones. La picada alcanza para cuatro.”</blockquote><cite>Cliente en Google</cite></figure>
+    </div>
+    <p class="example">Reseñas de ejemplo para la demostración. En la página del cliente van sus reseñas reales.</p>
+  </div>
+</section>
+
+<section class="book g" id="reservar">
+  <div class="max book-grid">
+    <div>
+      <div class="kicker" style="margin-bottom:1rem" data-en="Book">Reservas</div>
+      <h2 class="wide" data-en="Save your table">Aparta tu mesa</h2>
+      <p data-en="Birthdays, family lunches or groups. Fill this in and it goes straight to our WhatsApp, ready to send.">Cumpleaños, almuerzos familiares o grupos. Llena esto y te llega listo para enviar a nuestro WhatsApp.</p>
+    </div>
+    <form class="form" id="bookForm" novalidate>
+      <div class="field"><label for="b-name" data-en="Name">Nombre</label><input id="b-name" type="text" autocomplete="name" value="Laura"></div>
+      <div class="field"><label for="b-people" data-en="People">Personas</label>
+        <select id="b-people"><option>2</option><option selected>4</option><option>6</option><option>8</option><option>10+</option></select></div>
+      <div class="field"><label for="b-date" data-en="Date">Fecha</label><input id="b-date" type="date" value="2026-12-06"></div>
+      <div class="field"><label for="b-time" data-en="Time">Hora</label><input id="b-time" type="time" value="13:00"></div>
+      <a class="btn btn-wa" id="bookBtn" href="https://wa.me/573000000000" target="_blank" rel="noopener"><span data-en="Send booking on WhatsApp">Enviar reserva por WhatsApp</span></a>
+    </form>
+  </div>
+</section>
+
+<section class="qr g">
+  <div class="max qr-grid">
+    <div class="qr-card">
+      <b>Tizón</b>
+      <div id="qr" aria-label="Código QR del menú"></div>
+      <span data-en="Scan to see the menu">Escanea para ver la carta</span>
+    </div>
+    <div>
+      <div class="kicker" style="color:var(--muted);margin-bottom:1rem" data-en="On every table">En cada mesa</div>
+      <h2 class="wide" data-en="Menu by QR">Carta con QR</h2>
+      <p data-en="We print this card for every table. Prices change on the page and the printed menu never goes out of date.">Imprimimos esta tarjeta para cada mesa. Los precios se cambian en la página y la carta nunca queda desactualizada.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <video id="finalPic" src="img/ambiente.mp4" poster="img/ambiente.webp" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+  <div class="final-in g max">
+    <h2 class="wide" data-en="The fire<br>is already lit">La brasa ya<br>está prendida</h2>
+    <div><a class="btn btn-wa" href="https://wa.me/573000000000" target="_blank" rel="noopener"><span data-en="Order on WhatsApp">Pedir por WhatsApp</span></a></div>
+    <div class="info">
+      <div><span>Horario</span><b>Todos los días<br>10:30 a. m. – 10:00 p. m.</b></div>
+      <div><span>Dirección</span><b>Calle de ejemplo #00-00<br>Piedecuesta, Santander</b></div>
+      <div><span>WhatsApp</span><b>300 000 0000</b></div>
+    </div>
+  </div>
+</section>
+<footer class="g"><div class="max">Demo del paquete Premium · Negocio ficticio · Fotos y video: Pexels</div></footer>
+<div class="tier">Premium</div>
+
+<a class="btn btn-wa fab" href="https://wa.me/573000000000" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:20px;height:20px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Pedir
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ===== Funciones Premium: idioma, reserva por WhatsApp, QR ===== */
+(function(){
+  const els = [...document.querySelectorAll('[data-en]')];
+  els.forEach(el => el.dataset.es = el.innerHTML);
+  const es = document.getElementById('lang-es'), en = document.getElementById('lang-en');
+  function setLang(l){
+    els.forEach(el => el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.es);
+    document.documentElement.lang = l;
+    es.setAttribute('aria-pressed', l === 'es'); en.setAttribute('aria-pressed', l === 'en');
+    updateBooking();
+    try{ localStorage.setItem('tizon-lang', l); }catch(e){}
+  }
+  es.addEventListener('click', () => setLang('es'));
+  en.addEventListener('click', () => setLang('en'));
+
+  const ids = ['b-name','b-people','b-date','b-time'], btn = document.getElementById('bookBtn');
+  function updateBooking(){
+    const [n,p,d,t] = ids.map(i => document.getElementById(i).value);
+    const msg = document.documentElement.lang === 'en'
+      ? `Hi, I'd like to book a table for ${p} on ${d} at ${t}. Name: ${n}.`
+      : `Hola, quiero reservar una mesa para ${p} personas el ${d} a las ${t}. A nombre de ${n}.`;
+    btn.href = 'https://wa.me/573000000000?text=' + encodeURIComponent(msg);
+  }
+  ids.forEach(i => document.getElementById(i).addEventListener('input', updateBooking));
+  document.getElementById('bookForm').addEventListener('submit', e => e.preventDefault());
+  updateBooking();
+
+  if (typeof QRCode !== 'undefined') {
+    new QRCode(document.getElementById('qr'), { text: 'https://tizon.com.co/carta', width: 168, height: 168, colorDark: '#1a1714', colorLight: '#ffffff' });
+  }
+  let saved = 'es'; try{ saved = localStorage.getItem('tizon-lang') || 'es'; }catch(e){}
+  if (saved === 'en') setLang('en');
+})();
+</script>
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ok = typeof gsap!=='undefined' && typeof ScrollTrigger!=='undefined';
+
+  /* ===== Video por fotogramas (técnica tipo Apple) ===== */
+  const N = 96, canvas = document.getElementById('film'), ctx = canvas.getContext('2d');
+  const frames = new Array(N); let current = 0;
+  const src = i => 'frames/f' + String(i+1).padStart(3,'0') + '.webp';
+  function size(){ const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio||1, 2); canvas.width = r.width*d; canvas.height = r.height*d; draw(current); }
+  function nearest(i){ for(let k=0;k<N;k++){ const a=frames[i-k], b=frames[i+k]; if(a&&a.complete&&a.naturalWidth) return a; if(b&&b.complete&&b.naturalWidth) return b; } return null; }
+  function draw(i){
+    current = i; const img = nearest(i); if(!img) return;
+    const cw=canvas.width, ch=canvas.height, s=Math.max(cw/img.naturalWidth, ch/img.naturalHeight);
+    const w=img.naturalWidth*s, h=img.naturalHeight*s;
+    // anclado abajo: los pollos están en la parte baja del video
+    ctx.drawImage(img,(cw-w)/2,(ch-h)*0.85,w,h);
+  }
+  function load(i){ const im = new Image(); im.decoding='async'; im.src = src(i); im.onload = ()=>{ if(Math.abs(i-current)<3) draw(current); }; frames[i]=im; }
+  load(0); frames[0].onload = ()=>size();
+  // carga progresiva: primero cada 8, luego cada 2, luego el resto
+  [8,2,1].forEach(step=>{ for(let i=0;i<N;i+=step) if(!frames[i]) load(i); });
+  addEventListener('resize', size); size();
+
+  const prog = document.getElementById('prog');
+  const setFrame = p => { const i = Math.min(N-1, Math.round(p*(N-1))); if(i!==current) draw(i); prog.textContent = String(Math.round(p*100)).padStart(2,'0'); };
+
+  /* ===== Carta: la foto cambia según el plato ===== */
+  const dishes=[...document.querySelectorAll('.dish')], pics=[...document.querySelectorAll('#plateView img')];
+  const activate = k => { dishes.forEach(d=>d.classList.toggle('on', d.dataset.k==k)); pics.forEach(p=>p.classList.toggle('on', p.dataset.k==k)); };
+  dishes.forEach(d=>d.addEventListener('mouseenter',()=>activate(d.dataset.k)));
+
+  if(!ok || reduce){
+    // sin animaciones: la página queda completa y quieta; el video corre en bucle lento si no hay reducción
+    if(!reduce){ let p=0; setInterval(()=>{ p=(p+1/N)%1; setFrame(p); }, 90); }
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+  const lenis = new Lenis({ lerp: .085 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href'));}));
+
+  // Hero fijado: el scroll mueve el video; el texto sube despacio
+  const tl = gsap.timeline({ scrollTrigger:{ trigger:'#hero', start:'top top', end:'+=180%', pin:true, scrub:.6,
+    onUpdate:s=>setFrame(s.progress) } });
+  tl.to('#h1', { yPercent:-18, ease:'none' }, 0)
+    .to('.hero-sub', { y:-30, ease:'none' }, 0)
+    .to('#film', { scale:1.08, transformOrigin:'50% 80%', ease:'none' }, 0);
+
+  // Entrada suave del título (desde visible)
+  gsap.from('#h1', { y:40, opacity:.4, duration:1.1, ease:'power3.out' });
+
+  // Franja tipo aviso: se mueve con el scroll
+  gsap.to('#strip', { xPercent:-50, ease:'none', scrollTrigger:{ trigger:'.strip', start:'top bottom', end:'bottom top', scrub:true } });
+
+  // Parallax de fotos
+  gsap.to('#housePic', { yPercent:-14, ease:'none', scrollTrigger:{ trigger:'.house-photo', start:'top bottom', end:'bottom top', scrub:true } });
+  gsap.to('#finalPic', { yPercent:-10, ease:'none', scrollTrigger:{ trigger:'.final', start:'top bottom', end:'bottom top', scrub:true } });
+
+  // Carta: el plato en el centro de la pantalla manda
+  dishes.forEach(d=>ScrollTrigger.create({ trigger:d, start:'top 55%', end:'bottom 55%', onToggle:s=>{ if(s.isActive) activate(d.dataset.k); } }));
+
+  // Títulos grandes: leve deslizamiento al entrar
+  gsap.utils.toArray('.house h2, .carta h2, .final h2').forEach(h=>{
+    gsap.from(h, { x:-40, opacity:.35, ease:'none', scrollTrigger:{ trigger:h, start:'top 95%', end:'top 60%', scrub:true } });
+  });
+})();
+</script>

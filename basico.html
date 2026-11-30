@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Tizón Básico</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* Paquete Básico: una sola página, rápida, sin animaciones. Foto arriba, carta impresa, datos de contacto. */
+:root{
+  --paper:#f1eee8;
+  --ink:#1a1714;
+  --muted:#6f675e;
+  --rule:#d9d3c9;
+  --sign:#f5b700;
+  --wa:#1fb855;
+  --f:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.55}
+.g{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.max{max-width:760px;margin:0 auto}
+.wide{font-stretch:125%;font-weight:850;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a:focus-visible{outline:3px solid var(--sign);outline-offset:3px}
+
+header{padding-block:28px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.logo{font-stretch:125%;font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.logo small{display:block;font-stretch:100%;font-weight:500;font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.hero-img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;display:block;max-width:100%}
+h1{font-size:clamp(2.2rem,8vw,4rem);margin-top:24px}
+.lead{color:var(--muted);max-width:44ch;margin:12px 0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;border-radius:999px;padding:14px 22px;background:var(--wa);color:#fff}
+
+section{padding-block:48px}
+h2{font-size:clamp(1.8rem,6vw,2.8rem);margin-bottom:18px}
+.menu{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding-block:16px;border-bottom:1px solid var(--rule)}
+.menu b{font-stretch:112%;font-weight:800;text-transform:uppercase}
+.menu .p{font-weight:800;font-variant-numeric:tabular-nums}
+.menu span.d{grid-column:1/-1;color:var(--muted);font-size:15px}
+.note{color:var(--muted);font-size:15px;margin-top:14px}
+
+.info{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;border-top:1.5px solid var(--ink);padding-top:16px;font-variant-numeric:tabular-nums}
+.info dt{color:var(--muted)}
+.info dd{margin:0;font-weight:600}
+.map{display:inline-block;margin-top:18px;color:var(--ink);font-weight:700}
+footer{color:var(--muted);font-size:12px;padding-block:24px 40px;border-top:1px solid var(--rule)}
+</style>
+
+<header class="g">
+  <div class="max">
+    <div class="top">
+      <div class="logo">Tizón<small>Asadero · Piedecuesta</small></div>
+    </div>
+    <img class="hero-img" src="img/pinzas.webp" alt="Pollo asado recién salido del asador">
+    <h1 class="wide">Pollo a la brasa de leña</h1>
+    <p class="lead">Marinado desde la noche anterior y asado despacio. Para comer aquí o pedirlo a domicilio.</p>
+    <a class="btn" href="https://wa.me/573000000000?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+  </div>
+</header>
+
+<section class="g">
+  <div class="max">
+    <h2 class="wide">La carta</h2>
+    <ul class="menu">
+      <li><b>Pollo entero</b><span class="p">$38.000</span><span class="d">Con papa salada, yuca, arepa y ají de la casa.</span></li>
+      <li><b>Medio pollo</b><span class="p">$21.000</span><span class="d">Para dos, con los mismos acompañantes.</span></li>
+      <li><b>Alitas a la brasa</b><span class="p">$24.000</span><span class="d">12 alitas con salsa BBQ y papas a la francesa.</span></li>
+      <li><b>Picada Tizón</b><span class="p">$45.000</span><span class="d">Presas, chorizo, carne oreada, yuca y papa criolla.</span></li>
+      <li><b>Combo familiar</b><span class="p">$62.000</span><span class="d">Pollo entero, papas, ensalada y gaseosa de 1,5 L.</span></li>
+    </ul>
+    <p class="note">Domicilios en Piedecuesta, Floridablanca y Girón.</p>
+  </div>
+</section>
+
+<section class="g">
+  <div class="max">
+    <h2 class="wide">Visítanos</h2>
+    <dl class="info">
+      <dt>Horario</dt><dd>Todos los días, 10:30 a. m. – 10:00 p. m.</dd>
+      <dt>Dirección</dt><dd>Calle de ejemplo #00-00, Piedecuesta</dd>
+      <dt>WhatsApp</dt><dd>300 000 0000</dd>
+    </dl>
+    <a class="map" href="https://www.google.com/maps/search/Piedecuesta" target="_blank" rel="noopener">Ver en Google Maps →</a>
+  </div>
+</section>
+
+<footer class="g"><div class="max">Demo del paquete Básico · Negocio ficticio · Foto: Pexels</div></footer>

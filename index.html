@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Páginas web para negocios · Planes</title>
+<meta name="description" content="Páginas web para restaurantes y negocios de Piedecuesta y el área metropolitana. Mira los 3 planes en vivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{
+  --paper:#f1eee8;
+  --ink:#1a1714;
+  --muted:#6f675e;
+  --rule:#d9d3c9;
+  --sign:#f5b700;
+  --char:#121110;
+  --f:"Archivo","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.55}
+.g{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.max{max-width:1100px;margin:0 auto}
+.wide{font-stretch:125%;font-weight:850;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a:focus-visible{outline:3px solid var(--sign);outline-offset:3px}
+header{padding-block:56px 32px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+h1{font-size:clamp(2.4rem,8vw,5.5rem)}
+.lead{color:var(--muted);max-width:52ch;margin:18px 0 0}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:24px 64px}
+.plan{display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;border:1.5px solid var(--ink);border-radius:6px;padding:24px;background:var(--paper);min-width:0}
+.plan.star{background:var(--char);color:#fff;border-color:var(--char)}
+.tag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--sign);color:var(--ink);padding:5px 10px;border-radius:99px;justify-self:start}
+.plan h2{font-size:2rem}
+.price{font-stretch:125%;font-weight:900;font-size:2rem;font-variant-numeric:tabular-nums}
+.price small{font-stretch:100%;font-weight:500;font-size:14px;opacity:.7}
+.plan ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.plan.star ul{color:rgba(255,255,255,.85)}
+.go{display:inline-flex;justify-content:center;font-weight:700;text-decoration:none;border-radius:999px;padding:14px 20px;border:1.5px solid currentColor;color:inherit}
+.plan.star .go{background:var(--sign);color:var(--ink);border-color:var(--sign)}
+footer{border-top:1px solid var(--rule);color:var(--muted);font-size:13px;padding-block:20px 40px}
+@media (max-width:860px){.plans{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="g">
+  <div class="max">
+    <div class="kicker">Páginas web · Piedecuesta y área metropolitana</div>
+    <h1 class="wide">Así se vería la página de su negocio</h1>
+    <p class="lead">Tres ejemplos reales de un asadero, uno por plan. Ábralos en el celular y baje despacio: así los van a ver sus clientes.</p>
+  </div>
+</header>
+
+<main class="g">
+  <div class="max plans">
+    <article class="plan">
+      <h2 class="wide">Básico</h2>
+      <div class="price">$350.000 <small>pago único</small></div>
+      <ul>
+        <li>Una página con foto principal</li>
+        <li>Carta con precios</li>
+        <li>Botón de pedidos por WhatsApp</li>
+        <li>Horario, dirección y mapa</li>
+        <li>Lista en 5 días hábiles</li>
+      </ul>
+      <a class="go" href="basico.html">Ver el Básico</a>
+    </article>
+    <article class="plan star">
+      <span class="tag">El más pedido</span>
+      <h2 class="wide">Pro</h2>
+      <div class="price">$650.000 <small>pago único</small></div>
+      <ul>
+        <li>Todo lo del Básico</li>
+        <li>Video que avanza al bajar la página</li>
+        <li>Fotos grandes y mejoradas</li>
+        <li>Reseñas de Google</li>
+        <li>Dominio .com por 1 año y ficha de Google Maps</li>
+      </ul>
+      <a class="go" href="pro.html">Ver el Pro</a>
+    </article>
+    <article class="plan">
+      <h2 class="wide">Premium</h2>
+      <div class="price">$1.100.000 <small>pago único</small></div>
+      <ul>
+        <li>Todo lo del Pro</li>
+        <li>Español e inglés para turistas</li>
+        <li>Reservas que llegan a su WhatsApp</li>
+        <li>Carta con QR para las mesas</li>
+        <li>3 meses de mantenimiento incluidos</li>
+      </ul>
+      <a class="go" href="premium.html">Ver el Premium</a>
+    </article>
+  </div>
+</main>
+
+<footer class="g"><div class="max">Los ejemplos usan un negocio ficticio. Fotos y video: Pexels. Mantenimiento opcional desde $50.000 al mes.</div></footer>
+</body>
+</html>
