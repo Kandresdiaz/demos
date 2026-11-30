@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calco Tatuajes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Calco, estudio de tatuajes con cita en Piedecuesta, Santander. Fine line, blackwork, realismo y color. Demo de un estudio ficticio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Schibsted+Grotesk:wght@400..600&display=swap">
+<link rel="preload" as="image" href="frames/f001.webp">
+<style>
+/* Layout: una portada negra fija mientras el video avanza con el scroll; después, tinta negra para los trabajos
+   y papel de calco para todo lo que se lee (artista, precios, agendar, cuidados). Texto alineado a la izquierda. */
+:root{
+  --tinta:#000000;          /* negro de tinta, fondo de portada y galería */
+  --papel:#F3F2F6;          /* papel de calco: frío, casi blanco */
+  --hoja:#FFFFFF;           /* superficie elevada (tabla, formulario) */
+  --calco:#4E3CCB;          /* morado del stencil: único acento */
+  --calco-claro:#AEA2FF;    /* el mismo morado, legible sobre negro */
+  --grafito:#56535F;        /* texto secundario sobre papel */
+  --humo:#A6A3B1;           /* texto secundario sobre negro */
+  --linea:#DAD7E3;          /* hilos y bordes sobre papel */
+  --linea-osc:#2A2830;      /* hilos sobre negro */
+  --error:#B42318;
+
+  --f-display:"Bodoni Moda","Bodoni 72","Didot",Georgia,serif;
+  --f-texto:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+
+  --t-meta:.75rem; --t-sec:.875rem; --t-body:1rem; --t-lead:1.25rem;
+  --t-h3:1.5rem; --t-h2:clamp(2.25rem,6vw,4rem); --t-h1:clamp(4.5rem,19vw,11rem);
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px; --s16:64px; --s24:96px;
+  --m150:150ms; --m200:200ms; --m300:300ms;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --gutter-l:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  --head:56px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 16px)}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f-texto);font-size:var(--t-body);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:var(--t-h2);letter-spacing:-.015em}
+h3{font-size:var(--t-h3);letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--calco);outline-offset:3px}
+.oscuro :focus-visible,.cabecera :focus-visible{outline-color:var(--calco-claro)}
+.envoltura{padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.ancho{max-width:1280px;margin-inline:auto}
+.prosa{max-width:62ch}
+.salto{position:absolute;left:-9999px;top:0}
+.salto:focus{left:16px;top:8px;z-index:50;background:var(--hoja);padding:var(--s2) var(--s4)}
+
+/* ---------- Cabecera ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--tinta)}
+.cabecera{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;background:var(--tinta);color:#fff;border-bottom:1px solid var(--linea-osc)}
+.cabecera .ancho{height:var(--head);display:flex;align-items:center;gap:var(--s6)}
+.marca{display:flex;align-items:baseline;gap:var(--s2);text-decoration:none;padding-block:var(--s3)}
+.marca b{font-family:var(--f-display);font-weight:500;font-size:1.625rem;line-height:1;letter-spacing:-.01em}
+.marca small{font-size:var(--t-meta);color:var(--humo)}
+.nav{display:flex;gap:var(--s6);margin-left:auto;font-size:var(--t-sec)}
+.nav a{text-decoration:none;color:var(--humo);padding-block:var(--s3);transition:color var(--m150) var(--ease-out)}
+.nav a:hover{color:#fff}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:44px;padding:0 var(--s6);border-radius:2px;background:var(--calco);color:#fff;font:500 var(--t-sec)/1 var(--f-texto);text-decoration:none;border:0;cursor:pointer;transition:background-color var(--m150) var(--ease-out)}
+.boton:hover{background:#3F2EB3}
+.boton.linea{background:transparent;border:1px solid currentColor}
+.boton.linea:hover{background:rgba(255,255,255,.08)}
+.menu-btn{display:none;margin-left:auto;min-width:44px;min-height:44px;background:transparent;border:0;color:#fff;cursor:pointer;padding:0}
+.menu-btn svg{margin-inline:auto}
+.menu-panel{border-top:1px solid var(--linea-osc)}
+.menu-panel ul{list-style:none;margin:0;padding:var(--s2) 0 var(--s4)}
+.menu-panel a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-size:var(--t-lead);font-family:var(--f-display)}
+
+/* ---------- Portada: video por fotogramas ---------- */
+.portada{position:relative;height:320vh;background:var(--tinta);color:#fff}
+.portada .fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.portada canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.portada .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.82) 100%);pointer-events:none}
+.portada .texto{position:absolute;left:0;right:0;bottom:calc(var(--s16) + env(safe-area-inset-bottom,0px))}
+.portada h1{font-size:var(--t-h1);letter-spacing:-.03em;line-height:1.1;margin-left:-.04em}
+.lemas{display:grid;margin-top:var(--s4);max-width:34ch;font-size:var(--t-lead);line-height:1.4}
+.lemas p{grid-area:1/1;transition:opacity var(--m300) var(--ease-out)}
+.portada .barra{position:absolute;left:0;right:0;bottom:calc(var(--s6) + env(safe-area-inset-bottom,0px))}
+.lemas .b{opacity:0}
+.portada.final .lemas .a{opacity:0}
+.portada.final .lemas .b{opacity:1}
+.lemas .b a{margin-top:var(--s4)}
+.aguja{display:flex;align-items:center;gap:var(--s3);font-size:var(--t-meta);color:var(--humo);font-variant-numeric:tabular-nums}
+.aguja .riel{flex:1;max-width:320px;height:1px;background:rgba(255,255,255,.22);position:relative;overflow:hidden}
+.aguja .trazo{position:absolute;inset:0;background:var(--calco-claro);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- Trabajos ---------- */
+.oscuro{background:var(--tinta);color:#fff}
+.seccion{padding-block:var(--s24)}
+.cabeza{display:grid;gap:var(--s4);margin-bottom:var(--s8)}
+.cabeza p{color:var(--grafito);max-width:56ch}
+.oscuro .cabeza p{color:var(--humo)}
+.filtros{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s8)}
+.filtros button{min-height:44px;padding:0 var(--s4);border-radius:999px;border:1px solid var(--linea-osc);background:transparent;color:var(--humo);font:500 var(--t-sec)/1 var(--f-texto);cursor:pointer;display:inline-flex;align-items:center;gap:var(--s2);transition:color var(--m150) var(--ease-out),border-color var(--m150) var(--ease-out),background-color var(--m150) var(--ease-out)}
+.filtros button span{font-size:var(--t-meta);font-variant-numeric:tabular-nums;opacity:.7}
+.filtros button:hover{color:#fff;border-color:#5B5866}
+.filtros button[aria-pressed="true"]{background:#fff;border-color:#fff;color:var(--tinta)}
+.galeria{columns:3;column-gap:var(--s4)}
+.galeria figure{margin:0 0 var(--s6);break-inside:avoid;transition:opacity var(--m200) var(--ease-out)}
+.galeria img{width:100%;height:auto;background:#141318}
+.galeria figcaption{display:flex;justify-content:space-between;gap:var(--s3);padding-top:var(--s2);font-size:var(--t-sec);line-height:1.4}
+.galeria figcaption span{color:var(--humo);text-align:right;flex-shrink:0}
+.galeria.cambiando figure{opacity:0}
+.nota-fotos{margin-top:var(--s4);font-size:var(--t-meta);color:var(--humo)}
+
+/* ---------- Artista ---------- */
+.artista{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s12);align-items:start}
+.artista figure{margin:0}
+.artista figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.artista figcaption{font-size:var(--t-meta);color:var(--grafito);padding-top:var(--s2)}
+.artista .texto{display:grid;gap:var(--s6);min-width:0;padding-top:var(--s4)}
+.artista .bajada{font-size:var(--t-lead);line-height:1.45}
+.datos{display:grid;grid-template-columns:auto 1fr;gap:var(--s3) var(--s8);margin:var(--s4) 0 0;padding-top:var(--s6);border-top:1px solid var(--linea)}
+.datos dt{color:var(--grafito);font-size:var(--t-sec)}
+.datos dd{margin:0}
+
+/* ---------- Precios ---------- */
+.marco{background:var(--hoja);border:1px solid var(--linea);border-radius:2px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:var(--s4) var(--s6);border-bottom:1px solid var(--linea);vertical-align:baseline}
+tr:last-child td{border-bottom:0}
+thead th{font-size:var(--t-sec);font-weight:500;color:var(--grafito);background:var(--papel)}
+td.tam{font-family:var(--f-display);font-size:1.25rem;white-space:nowrap}
+td.tam small{display:block;font-family:var(--f-texto);font-size:var(--t-sec);color:var(--grafito)}
+td.ref{color:var(--grafito);font-size:var(--t-sec);min-width:16ch}
+td.precio,th.precio{text-align:right;white-space:nowrap}
+td.precio{font-size:1.125rem;font-weight:500}
+.letra{display:grid;gap:var(--s2);margin-top:var(--s6);font-size:var(--t-sec);color:var(--grafito);max-width:70ch}
+
+/* ---------- Agendar ---------- */
+.agendar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s12);align-items:start}
+.pasos{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:p}
+.pasos li{display:grid;grid-template-columns:48px 1fr;gap:var(--s4);padding-block:var(--s6);border-top:1px solid var(--linea);counter-increment:p}
+.pasos li::before{content:counter(p);font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--calco)}
+.pasos h3{font-size:1.25rem;margin-bottom:var(--s1)}
+.pasos p{color:var(--grafito)}
+.form{background:var(--hoja);border:1px solid var(--linea);border-radius:2px;padding:var(--s8);display:grid;gap:var(--s6)}
+.form h3{font-size:1.75rem}
+.campo{display:grid;gap:var(--s2)}
+.campo label{font-size:var(--t-sec);font-weight:500}
+.campo .ayuda{font-size:var(--t-meta);color:var(--grafito);line-height:1.4}
+.campo input,.campo select,.campo textarea{width:100%;min-height:48px;padding:var(--s3) var(--s4);font:400 var(--t-body)/1.4 var(--f-texto);color:var(--tinta);background:var(--hoja);border:1px solid #BDB9C9;border-radius:2px;transition:border-color var(--m150) var(--ease-out)}
+.campo textarea{min-height:112px;resize:vertical}
+.campo input:hover,.campo select:hover,.campo textarea:hover{border-color:#8F8A9E}
+.campo input:focus-visible,.campo select:focus-visible,.campo textarea:focus-visible{outline:2px solid var(--calco);outline-offset:0;border-color:var(--calco)}
+.campo [aria-invalid="true"]{border-color:var(--error)}
+.campo .error{font-size:var(--t-sec);color:var(--error);line-height:1.4}
+.doble{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.vista{border-left:2px solid var(--calco);padding:var(--s2) 0 var(--s2) var(--s4);font-size:var(--t-sec);color:var(--grafito);white-space:pre-line;line-height:1.5}
+.vista strong{display:block;color:var(--tinta);font-weight:500;margin-bottom:var(--s1)}
+.form .boton{min-height:52px;font-size:var(--t-body);justify-self:start}
+
+/* ---------- Cuidados ---------- */
+.cuidados{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s12);align-items:start}
+.linea-tiempo{list-style:none;margin:0;padding:0}
+.linea-tiempo li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:var(--s6);padding-block:var(--s6);border-top:1px solid var(--linea)}
+.linea-tiempo h3{font-size:1.25rem}
+.linea-tiempo p{color:var(--grafito);max-width:52ch}
+.no{background:var(--hoja);border:1px solid var(--linea);border-radius:2px;padding:var(--s8);display:grid;gap:var(--s4)}
+.no h3{font-size:1.5rem}
+.no ul{margin:0;padding-left:1.1em;display:grid;gap:var(--s2)}
+.no .alerta{font-size:var(--t-sec);color:var(--grafito);border-top:1px solid var(--linea);padding-top:var(--s4)}
+
+/* ---------- Cierre y pie ---------- */
+.cierre{display:grid;gap:var(--s6);justify-items:start}
+.cierre h2{font-size:clamp(2.5rem,8vw,5.5rem);max-width:14ch}
+.cierre .botones{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.pie{border-top:1px solid var(--linea-osc);padding-block:var(--s12) calc(var(--s16) + env(safe-area-inset-bottom,0px));font-size:var(--t-sec);color:var(--humo)}
+.pie .ancho{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s8)}
+.pie b{display:block;color:#fff;font-weight:500;margin-bottom:var(--s2)}
+.pie a{color:#fff}
+.demo{grid-column:1/-1;padding-top:var(--s6);border-top:1px solid var(--linea-osc);font-size:var(--t-meta)}
+
+/* ---------- WhatsApp fijo ---------- */
+.wa{position:fixed;z-index:25;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:var(--s2);min-height:56px;min-width:56px;padding:0 var(--s4);justify-content:center;border-radius:999px;background:var(--calco);color:#fff;text-decoration:none;font:500 var(--t-sec)/1 var(--f-texto);border:1px solid rgba(255,255,255,.24);box-shadow:0 2px 16px rgba(0,0,0,.07);transition:background-color var(--m150) var(--ease-out)}
+.wa:hover{background:#3F2EB3}
+.wa:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px var(--calco)}
+
+/* ---------- Ancho medio y angosto ---------- */
+/* Pantalla vertical: el texto arriba, donde el video es oscuro; la aguja y la flor quedan a la vista abajo */
+@media (max-aspect-ratio:1/1){
+  .portada .texto{bottom:auto;top:calc(var(--head) + var(--s8))}
+  .portada .velo{background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 42%,rgba(0,0,0,0) 60%,rgba(0,0,0,0) 82%,rgba(0,0,0,.6) 100%)}
+  .portada .barra .aguja{padding-right:72px}
+}
+@media (max-width:1023.98px){
+  .galeria{columns:2;column-gap:var(--s3)}
+  .artista,.agendar,.cuidados{grid-template-columns:1fr;gap:var(--s8)}
+  .artista figure img{aspect-ratio:1/1}
+  .pie .ancho{grid-template-columns:1fr 1fr}
+}
+@media (max-width:767.98px){
+  .nav,.cabecera .boton{display:none}
+  .menu-btn{display:inline-flex;align-items:center}
+  .seccion{padding-block:var(--s16)}
+  .galeria figcaption{flex-direction:column;gap:0}
+  .galeria figcaption span{text-align:left}
+  .linea-tiempo li{grid-template-columns:1fr;gap:var(--s2)}
+  .form,.no{padding:var(--s6) var(--s4)}
+  .doble{grid-template-columns:1fr}
+  th,td{padding:var(--s3) var(--s4)}
+  td.ref{display:none}
+  th.ref{display:none}
+  .pie .ancho{grid-template-columns:1fr}
+  .wa .txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .wa{padding:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:0ms!important}
+}
+</style>
+</head>
+<body>
+<a class="salto" href="#trabajos">Saltar al contenido</a>
+
+<header class="cabecera envoltura">
+  <div class="ancho">
+    <a class="marca" href="#inicio" aria-label="Calco, ir al inicio"><b>Calco</b><small>Demo</small></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#trabajos">Trabajos</a>
+      <a href="#artista">El artista</a>
+      <a href="#precios">Precios</a>
+      <a href="#cuidados">Cuidados</a>
+    </nav>
+    <a class="boton" href="#agendar">Agendar cita</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" title="Menú">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+    </button>
+  </div>
+  <div class="menu-panel" id="menu" hidden>
+    <ul>
+      <li><a href="#trabajos">Trabajos</a></li>
+      <li><a href="#artista">El artista</a></li>
+      <li><a href="#precios">Precios</a></li>
+      <li><a href="#agendar">Agendar cita</a></li>
+      <li><a href="#cuidados">Cuidados</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="portada" id="inicio" aria-label="Portada">
+  <div class="fijo">
+    <canvas id="pelicula" role="img" aria-label="Una aguja de tatuar repasa el calco morado de una flor sobre un antebrazo"></canvas>
+    <div class="velo"></div>
+    <div class="texto envoltura">
+      <div class="ancho">
+        <h1>Calco</h1>
+        <div class="lemas">
+          <p class="a">Estudio de tatuajes en Piedecuesta. Una persona a la vez, siempre con cita.</p>
+          <p class="b">Todo empieza con un calco morado sobre la piel. Lo que queda es pulso y paciencia.<br><a class="boton linea" href="#trabajos" tabindex="-1">Ver trabajos</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="barra envoltura" aria-hidden="true">
+      <div class="ancho aguja"><span>Baja despacio</span><span class="riel"><span class="trazo" id="trazo"></span></span><span id="pct">00</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="oscuro seccion envoltura" id="trabajos">
+  <div class="ancho">
+    <div class="cabeza">
+      <h2>Trabajos</h2>
+      <p>Piezas hechas en el estudio. Filtra por estilo para ver solo lo que te interesa.</p>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar por estilo">
+      <button type="button" data-f="todos" aria-pressed="true">Todos <span>14</span></button>
+      <button type="button" data-f="fine" aria-pressed="false">Fine line <span>4</span></button>
+      <button type="button" data-f="black" aria-pressed="false">Blackwork <span>4</span></button>
+      <button type="button" data-f="real" aria-pressed="false">Realismo <span>3</span></button>
+      <button type="button" data-f="color" aria-pressed="false">Color <span>3</span></button>
+    </div>
+    <div class="galeria" id="galeria" aria-live="polite">
+      <figure data-e="black"><img src="img/bw-1.webp" width="1400" height="1750" loading="lazy" alt="Peonías en blackwork a un lado del cuello"><figcaption>Peonías en el cuello <span>Blackwork</span></figcaption></figure>
+      <figure data-e="fine"><img src="img/fl-1.webp" width="1400" height="2100" loading="lazy" alt="Dos ramas finas tatuadas en las muñecas"><figcaption>Ramas en las muñecas <span>Fine line</span></figcaption></figure>
+      <figure data-e="color"><img src="img/co-1.webp" width="1400" height="932" loading="lazy" alt="Manga japonesa a color con hojas de arce rojas y olas"><figcaption>Manga japonesa con arce <span>Color</span></figcaption></figure>
+      <figure data-e="real"><img src="img/re-1.webp" width="1400" height="2100" loading="lazy" alt="Retrato realista en negro y gris mientras se tatúa"><figcaption>Retrato, segunda sesión <span>Realismo</span></figcaption></figure>
+      <figure data-e="fine"><img src="img/fl-3.webp" width="1400" height="934" loading="lazy" alt="Triángulos de línea fina en el dorso de la mano"><figcaption>Triángulos en la mano <span>Fine line</span></figcaption></figure>
+      <figure data-e="black"><img src="img/bw-3.webp" width="1400" height="2100" loading="lazy" alt="Flor y telaraña en blackwork sobre la mano"><figcaption>Flor y telaraña <span>Blackwork</span></figcaption></figure>
+      <figure data-e="color"><img src="img/co-2.webp" width="1400" height="2100" loading="lazy" alt="Dos antebrazos con tradicional a color"><figcaption>Tradicional a dos brazos <span>Color</span></figcaption></figure>
+      <figure data-e="real"><img src="img/re-2.webp" width="1400" height="2100" loading="lazy" alt="Rostro de dios griego en realismo negro y gris en el antebrazo"><figcaption>Dios griego, antebrazo <span>Realismo</span></figcaption></figure>
+      <figure data-e="fine"><img src="img/fl-2.webp" width="1400" height="2114" loading="lazy" alt="Pie sobre agua dibujado en línea fina en el antebrazo"><figcaption>Pie sobre el agua <span>Fine line</span></figcaption></figure>
+      <figure data-e="black"><img src="img/bw-2.webp" width="1400" height="2474" loading="lazy" alt="Figura geométrica en blackwork a lo largo del antebrazo"><figcaption>Figura y puntos <span>Blackwork</span></figcaption></figure>
+      <figure data-e="fine"><img src="img/fl-4.webp" width="1400" height="934" loading="lazy" alt="Rosa pequeña de línea fina junto a la rodilla"><figcaption>Rosa pequeña <span>Fine line</span></figcaption></figure>
+      <figure data-e="real"><img src="img/re-3.webp" width="1400" height="2100" loading="lazy" alt="Lobo realista en negro y gris en el brazo, en proceso"><figcaption>Lobo en el brazo <span>Realismo</span></figcaption></figure>
+      <figure data-e="color"><img src="img/co-3.webp" width="1400" height="2104" loading="lazy" alt="Pierna completa tatuada a color"><figcaption>Pierna completa <span>Color</span></figcaption></figure>
+      <figure data-e="black"><img src="img/bw-4.webp" width="1400" height="2100" loading="lazy" alt="Ornamental en blackwork en la espalda, durante la sesión"><figcaption>Ornamental de espalda <span>Blackwork</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="seccion envoltura" id="artista">
+  <div class="ancho artista">
+    <figure>
+      <img src="img/artista.webp" width="1400" height="2100" loading="lazy" alt="Samuel Rueda tatuando con delantal y guantes negros">
+      <figcaption>Samuel en el estudio de la Calle 9.</figcaption>
+    </figure>
+    <div class="texto">
+      <h2>Samuel Rueda</h2>
+      <p class="bajada prosa">Empezó llenando cuadernos de flash en el colegio y tatúa desde 2016. Cada diseño lo dibuja a mano para ti antes de pasarlo al calco.</p>
+      <p class="prosa">Trabaja solo, con una persona a la vez y sin afán. Antes de la sesión revisa contigo el tamaño y la zona para que la pieza envejezca bien. Ha hecho temporadas como artista invitado en Medellín y Bogotá, pero su silla está en Piedecuesta.</p>
+      <dl class="datos">
+        <dt>Tatuando desde</dt><dd>2016</dd>
+        <dt>Estilos</dt><dd>Fine line, blackwork, realismo en negro y gris, color tradicional y japonés</dd>
+        <dt>No hace</dt><dd>Cover-ups de piezas muy oscuras ni tatuajes en cara o manos como primer tatuaje</dd>
+        <dt>Material</dt><dd>Agujas y cartuchos desechables, abiertos frente a ti</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="seccion envoltura" id="precios" style="padding-top:0">
+  <div class="ancho">
+    <div class="cabeza">
+      <h2>Precios desde</h2>
+      <p>Lo que más cambia el precio es el tamaño. El valor exacto te lo damos al cotizar, según el detalle y la zona.</p>
+    </div>
+    <div class="marco">
+      <table>
+        <thead><tr><th scope="col">Tamaño</th><th scope="col" class="ref">Por ejemplo</th><th scope="col" class="precio">Desde</th></tr></thead>
+        <tbody>
+          <tr><td class="tam">Mini<small>hasta 5 cm</small></td><td class="ref">Una fecha, una inicial, un símbolo</td><td class="precio">$120.000</td></tr>
+          <tr><td class="tam">Pequeño<small>5 a 10 cm</small></td><td class="ref">Una flor en la muñeca, una frase corta</td><td class="precio">$220.000</td></tr>
+          <tr><td class="tam">Mediano<small>10 a 15 cm</small></td><td class="ref">Antebrazo interno, pantorrilla</td><td class="precio">$380.000</td></tr>
+          <tr><td class="tam">Grande<small>15 a 25 cm</small></td><td class="ref">Muslo, omoplato, media espalda</td><td class="precio">$650.000</td></tr>
+          <tr><td class="tam">Día completo<small>hasta 6 horas</small></td><td class="ref">Mangas, espaldas y piezas por sesiones</td><td class="precio">$1.000.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="letra">
+      <p>Para separar la fecha se paga un depósito de $80.000, que se descuenta del total el día de la sesión.</p>
+      <p>Si necesitas mover la cita, avisa con 48 horas y el depósito se pasa a la nueva fecha.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion envoltura" id="agendar" style="padding-top:0">
+  <div class="ancho">
+    <div class="cabeza">
+      <h2>Cómo agendar</h2>
+      <p>Todo se hace por WhatsApp. Responde Samuel en persona, normalmente el mismo día.</p>
+    </div>
+    <div class="agendar">
+      <ol class="pasos">
+        <li><div><h3>Cuéntanos tu idea</h3><p>Qué quieres, en qué zona y de qué tamaño. Si tienes fotos de referencia, mejor.</p></div></li>
+        <li><div><h3>Recibe la cotización</h3><p>Te decimos el precio, cuántas sesiones necesita y las fechas libres.</p></div></li>
+        <li><div><h3>Separa con el depósito</h3><p>Con $80.000 apartamos tu fecha. Se descuenta del total.</p></div></li>
+        <li><div><h3>Llega a la sesión</h3><p>Ven comido y descansado. Antes de empezar ves el diseño final y ajustamos el calco sobre tu piel.</p></div></li>
+      </ol>
+
+      <form class="form" id="form" novalidate>
+        <h3>Escríbenos tu idea</h3>
+        <div class="campo">
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" name="nombre" autocomplete="given-name" required aria-describedby="nombre-err">
+          <p class="error" id="nombre-err" hidden></p>
+        </div>
+        <div class="campo">
+          <label for="idea">Tu idea</label>
+          <textarea id="idea" name="idea" required aria-describedby="idea-ayuda idea-err"></textarea>
+          <p class="ayuda" id="idea-ayuda">Por ejemplo: una golondrina pequeña en línea fina, con la fecha de nacimiento de mi mamá.</p>
+          <p class="error" id="idea-err" hidden></p>
+        </div>
+        <div class="doble">
+          <div class="campo">
+            <label for="estilo">Estilo</label>
+            <select id="estilo" name="estilo">
+              <option>No estoy seguro</option><option>Fine line</option><option>Blackwork</option><option>Realismo</option><option>Color</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="tamano">Tamaño aproximado</label>
+            <select id="tamano" name="tamano">
+              <option>Mini, hasta 5 cm</option><option selected>Pequeño, 5 a 10 cm</option><option>Mediano, 10 a 15 cm</option><option>Grande, 15 a 25 cm</option><option>Manga o espalda</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="zona">Zona del cuerpo</label>
+          <input id="zona" name="zona" aria-describedby="zona-ayuda">
+          <p class="ayuda" id="zona-ayuda">Antebrazo, costilla, tobillo…</p>
+        </div>
+        <div class="vista" aria-live="polite"><strong>Así llega tu mensaje</strong><span id="vista"></span></div>
+        <button class="boton" type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>
+          Enviar por WhatsApp
+        </button>
+        <p class="ayuda" id="enviado" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="seccion envoltura" id="cuidados" style="padding-top:0">
+  <div class="ancho">
+    <div class="cabeza">
+      <h2>Cuidados después del tatuaje</h2>
+      <p>Un tatuaje tarda unas cuatro semanas en sanar. Lo que hagas estos días decide cómo se ve en diez años.</p>
+    </div>
+    <div class="cuidados">
+      <ol class="linea-tiempo">
+        <li><h3>Primeras 3 horas</h3><p>Deja puesta la lámina que te pusimos. Luego lávate las manos y lava el tatuaje con agua tibia y jabón neutro, sin frotar. Seca con toalla de papel, a toquecitos.</p></li>
+        <li><h3>Días 1 a 3</h3><p>Lava dos veces al día y aplica una capa muy delgada de la crema que te recomendamos. Si el tatuaje brilla, pusiste demasiada.</p></li>
+        <li><h3>Días 4 a 14</h3><p>La piel se pela y pica. Es normal. No rasques ni arranques las costras: con ellas se va la tinta. Sigue con la crema dos o tres veces al día.</p></li>
+        <li><h3>Desde el día 15</h3><p>Protector solar 50 cada vez que el tatuaje vaya a estar al sol. Es lo que mantiene la línea nítida con los años.</p></li>
+      </ol>
+      <aside class="no" aria-labelledby="no-t">
+        <h3 id="no-t">Durante dos semanas, evita</h3>
+        <ul>
+          <li>Piscina, mar, río y sauna</li>
+          <li>Sol directo sobre el tatuaje</li>
+          <li>Ropa apretada que roce la zona</li>
+          <li>Gimnasio los primeros tres días</li>
+        </ul>
+        <p class="alerta">Si después del tercer día la zona está cada vez más roja, caliente o con pus, escríbenos y consulta a un médico.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="oscuro seccion envoltura" aria-labelledby="cierre-t">
+  <div class="ancho cierre">
+    <h2 id="cierre-t">¿Ya tienes la idea? Empecemos por el calco.</h2>
+    <div class="botones">
+      <a class="boton" href="#agendar">Agendar cita</a>
+      <a class="boton linea" href="https://www.instagram.com/" target="_blank" rel="noopener">Ver Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="oscuro pie envoltura">
+  <div class="ancho">
+    <div><b>Calco Tatuajes</b>Calle 9 # 5-34, Centro<br>Piedecuesta, Santander</div>
+    <div><b>Horario</b>Martes a sábado, 10:00 a 19:00<br>Solo con cita</div>
+    <div><b>Contacto</b>WhatsApp 300 000 0000<br>Instagram <a href="https://www.instagram.com/" target="_blank" rel="noopener">@calco.tatuajes</a></div>
+    <p class="demo">Demo · estudio ficticio. Nombre, dirección y datos son de ejemplo. Fotos y video de Pexels. <a href="../">Ver los planes de páginas web</a></p>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="https://wa.me/573000000000?text=Hola%20Samuel%2C%20quiero%20cotizar%20un%20tatuaje." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" title="Escribir por WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.870 9.870 0 0 1-5.030-1.380l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.880 9.880m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>
+  <span class="txt">WhatsApp</span>
+</a>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TEL = '573000000000';
+
+  /* ---------- Portada: fotogramas que avanzan con el scroll ---------- */
+  var N = 96, hero = document.getElementById('inicio'), canvas = document.getElementById('pelicula');
+  var ctx = canvas.getContext('2d'), frames = new Array(N), drawn = -1;
+  var trazo = document.getElementById('trazo'), pct = document.getElementById('pct');
+  var verBtn = hero.querySelector('.lemas .b a');
+  function src(i){ return 'frames/f' + String(i+1).padStart(3,'0') + '.webp'; }
+  function nearest(i){
+    for (var k=0;k<N;k++){
+      var a=frames[i-k], b=frames[i+k];
+      if (a && a.complete && a.naturalWidth) return a;
+      if (b && b.complete && b.naturalWidth) return b;
+    }
+    return null;
+  }
+  function draw(i){
+    var img = nearest(i); if(!img) return;
+    var cw=canvas.width, ch=canvas.height, s=Math.max(cw/img.naturalWidth, ch/img.naturalHeight);
+    var w=img.naturalWidth*s, h=img.naturalHeight*s;
+    var fx = cw < ch ? 0.56 : 0.5; /* en celular, centrar la aguja */
+    var x=Math.min(0,Math.max(cw-w,(cw/2)-w*fx)), y=(ch-h)/2;
+    ctx.drawImage(img,x,y,w,h); drawn=i;
+  }
+  function size(){
+    var r=canvas.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.round(r.width*d); canvas.height=Math.round(r.height*d);
+    draw(Math.max(0,Math.round(cur*(N-1))));
+  }
+  function load(i){
+    var im=new Image(); im.decoding='async';
+    im.onload=function(){ var t=Math.round(cur*(N-1)); if (Math.abs(i-t)<4 || drawn<0) draw(t); };
+    im.src=src(i); frames[i]=im;
+  }
+  var cur=0, target=0, running=false;
+  load(0);
+  [12,6,3,1].forEach(function(step){ for (var i=0;i<N;i+=step) if(!frames[i]) load(i); });
+
+  function progress(){
+    var r=hero.getBoundingClientRect(), total=r.height-window.innerHeight;
+    return total>0 ? Math.min(1,Math.max(0,-r.top/total)) : 0;
+  }
+  function tick(){
+    target=progress();
+    cur = reduce ? target : cur + (target-cur)*0.16;
+    if (Math.abs(target-cur)<0.0005) cur=target;
+    var i=Math.round(cur*(N-1));
+    if (i!==drawn) draw(i);
+    trazo.style.transform='scaleX('+cur.toFixed(4)+')';
+    pct.textContent=String(Math.round(cur*100)).padStart(2,'0');
+    var fin = cur>0.55;
+    if (fin !== hero.classList.contains('final')){ hero.classList.toggle('final', fin); verBtn.tabIndex = fin ? 0 : -1; }
+    if (running) requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){
+      var on=e[0].isIntersecting;
+      if (on && !running){ running=true; requestAnimationFrame(tick); }
+      if (!on) running=false;
+    }).observe(hero);
+  } else { running=true; requestAnimationFrame(tick); }
+  window.addEventListener('resize', size);
+  size();
+
+  /* ---------- Menú en celular ---------- */
+  var mb=document.querySelector('.menu-btn'), menu=document.getElementById('menu');
+  mb.addEventListener('click', function(){
+    var open = menu.hidden; menu.hidden = !open;
+    mb.setAttribute('aria-expanded', String(open));
+    mb.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  });
+  menu.addEventListener('click', function(e){ if(e.target.closest('a')){ menu.hidden=true; mb.setAttribute('aria-expanded','false'); mb.setAttribute('aria-label','Abrir menú'); } });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !menu.hidden){ menu.hidden=true; mb.setAttribute('aria-expanded','false'); mb.focus(); } });
+
+  /* ---------- Filtro de la galería ---------- */
+  var gal=document.getElementById('galeria'), btns=document.querySelectorAll('.filtros button');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+      var f=b.dataset.f;
+      function apply(){
+        gal.querySelectorAll('figure').forEach(function(fig){ fig.hidden = !(f==='todos' || fig.dataset.e===f); });
+      }
+      if (reduce){ apply(); return; }
+      gal.classList.add('cambiando');
+      setTimeout(function(){ apply(); gal.classList.remove('cambiando'); }, 150);
+    });
+  });
+
+  /* ---------- Formulario que arma el mensaje de WhatsApp ---------- */
+  var form=document.getElementById('form'), vista=document.getElementById('vista');
+  var f={ nombre:form.nombre, idea:form.idea, estilo:form.estilo, tamano:form.tamano, zona:form.zona };
+  function mensaje(){
+    var n=f.nombre.value.trim(), idea=f.idea.value.trim(), zona=f.zona.value.trim();
+    return 'Hola Samuel, soy ' + (n || '[tu nombre]') + '. Quiero cotizar un tatuaje.\n' +
+      'Idea: ' + (idea || '[tu idea]') + '\n' +
+      'Estilo: ' + f.estilo.value + '\n' +
+      'Tamaño: ' + f.tamano.value + '\n' +
+      'Zona: ' + (zona || 'por definir') + '\n' +
+      'Te mando fotos de referencia por aquí.';
+  }
+  function pintar(){ vista.textContent = mensaje(); }
+  var reglas={
+    nombre:function(v){ return v.trim() ? '' : 'Escribe tu nombre para que Samuel sepa a quién responde.'; },
+    idea:function(v){ return v.trim().length>=8 ? '' : 'Cuenta tu idea en una o dos frases, aunque sea aproximada.'; }
+  };
+  function validar(k){
+    var msg=reglas[k](f[k].value), err=document.getElementById(k+'-err');
+    err.textContent=msg; err.hidden=!msg; f[k].setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  }
+  Object.keys(reglas).forEach(function(k){
+    f[k].addEventListener('blur', function(){ if (f[k].value) validar(k); });
+    f[k].addEventListener('input', function(){ if (f[k].getAttribute('aria-invalid')==='true') validar(k); });
+  });
+  form.addEventListener('input', pintar); form.addEventListener('change', pintar); pintar();
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok1=validar('nombre'), ok2=validar('idea');
+    if(!(ok1&&ok2)){ (ok1 ? f.idea : f.nombre).focus(); return; }
+    var url='https://wa.me/'+TEL+'?text='+encodeURIComponent(mensaje());
+    var nota=document.getElementById('enviado');
+    nota.hidden=false;
+    nota.innerHTML='';
+    nota.appendChild(document.createTextNode('Se abrió WhatsApp con tu mensaje. Si no se abrió, '));
+    var a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener'; a.textContent='toca aquí para abrirlo';
+    nota.appendChild(a); nota.appendChild(document.createTextNode('.'));
+    var w=null; try{ w=window.open(url,'_blank'); if(w) w.opener=null; }catch(err){}
+    if(!w){ nota.firstChild.textContent='Tu mensaje está listo. '; a.textContent='Abrir WhatsApp con el mensaje'; }
+  });
+})();
+</script>
+</body>
+</html>
