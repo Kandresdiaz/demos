@@ -91,4 +91,20 @@ footer{color:var(--muted);font-size:12px;padding-block:24px 40px;border-top:1px 
   </div>
 </section>
 
-<footer class="g"><div class="max">Demo del paquete Básico · Negocio ficticio · Foto: Pexels</div></footer>
+<footer class="g"><div class="max">Demo del paquete Básico · Negocio ficticio · Foto: Pexels · Página hecha por <a href="./">Kevin Díaz</a> · <a href="./">Ver más trabajos</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* Animaciones con GSAP: entradas suaves al bajar, sin esconder nada si GSAP no carga. */
+(function(){
+  if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.hero-img', { clipPath:'inset(0 0 100% 0)', duration:1.1, ease:'power3.out' });
+  gsap.from('h1', { y:40, opacity:0, duration:.9, ease:'power3.out', delay:.25 });
+  gsap.from('.lead, .btn', { y:24, opacity:0, duration:.7, ease:'power2.out', stagger:.12, delay:.5 });
+  gsap.utils.toArray('h2').forEach(function(h){ gsap.from(h, { x:-30, opacity:0, duration:.8, ease:'power3.out', scrollTrigger:{ trigger:h, start:'top 88%' } }); });
+  gsap.from('.menu li', { y:26, opacity:0, duration:.6, ease:'power2.out', stagger:.1, scrollTrigger:{ trigger:'.menu', start:'top 85%' } });
+  gsap.from('.info dt, .info dd', { y:18, opacity:0, duration:.5, stagger:.06, scrollTrigger:{ trigger:'.info', start:'top 88%' } });
+})();
+</script>
