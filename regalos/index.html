@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazo & Corazón | Regalos, desayunos sorpresa y arreglos</title>
+<meta name="description" content="Regalos con peluches, arreglos florales, bandejas dulces y desayunos sorpresa en Piedecuesta. Cotiza por WhatsApp.">
+<meta name="theme-color" content="#3a1019">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js','gs')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
+<style>
+  /* Paleta sacada de las fotos: mármol, rojo rubí, vino y dorado */
+  :root{
+    --marble:#f6f4f2;      /* fondo principal */
+    --stone:#ece7e4;       /* superficie secundaria */
+    --line:rgba(58,16,25,.14);
+    --ink:#2b1117;
+    --ink-soft:#5e4a4e;
+    --wine:#3a1019;
+    --ruby:#a8122b;        /* único acento interactivo */
+    --ruby-dark:#8a0e23;
+    --gold:#c9a24f;
+
+    --font-display:"Gloock", Georgia, "Times New Roman", serif;
+    --font-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px; --s16:64px; --s24:96px;
+    --ease-out:cubic-bezier(.16,1,.3,1);
+    --wide:1120px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--marble);color:var(--ink);font:400 1rem/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  h1,h2,h3,p,blockquote,figure{margin:0}
+  h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.15;text-wrap:balance}
+  h1{font-size:2.5rem;letter-spacing:-.01em}
+  h2{font-size:1.875rem;letter-spacing:-.01em}
+  h3{font-size:1.25rem}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+  .wrap{width:100%;max-width:var(--wide);margin-inline:auto;padding-inline:var(--s6)}
+  .section{padding-block:var(--s16)}
+  .lead{color:var(--ink-soft);max-width:52ch}
+  .meta{font-size:.75rem;line-height:1.4}
+
+  /* Botones */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:0 var(--s6);
+    background:var(--ruby);color:#fff;font:500 1rem/1 var(--font-body);text-decoration:none;border-radius:999px;border:0;cursor:pointer;
+    transition:background-color 150ms var(--ease-out)}
+  .btn:hover{background:var(--ruby-dark)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn--light{background:#fff;color:var(--ruby-dark)}
+  .btn--light:hover{background:var(--stone)}
+  .link{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--ruby);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+  /* Encabezado */
+  .top{background:var(--wine);color:var(--marble)}
+  .top__bar{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+  .brand{display:inline-flex;align-items:center;min-height:44px;font:400 1.25rem/1 var(--font-display);text-decoration:none}
+  .top .btn{min-height:44px;padding:0 var(--s4);font-size:.875rem}
+
+  /* Portada */
+  .hero{padding-block:var(--s8) var(--s16);display:grid;gap:var(--s8)}
+  .hero h1{max-width:12ch}
+  .hero p.lead{color:rgba(246,244,242,.78);margin-top:var(--s4)}
+  .hero__cta{margin-top:var(--s6);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4)}
+  .rating{display:flex;align-items:center;gap:var(--s2);font-size:.875rem;color:rgba(246,244,242,.85)}
+  .stars{display:inline-flex;gap:2px;color:var(--gold)}
+  .stars svg{width:16px;height:16px}
+  .hero__photo{position:relative;max-width:420px;width:100%;margin-inline:auto}
+  .hero__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:999px 999px 6px 6px;background:var(--stone)}
+  .tarjeta{position:absolute;left:-4px;bottom:24px;max-width:180px;padding:var(--s3) var(--s4);background:#fff;color:var(--ink);
+    font-size:.875rem;line-height:1.35;border-radius:3px;transform:rotate(-4deg);box-shadow:0 2px 12px rgba(0,0,0,.07);border:1px solid var(--line)}
+  .tarjeta::before{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;border:1px solid var(--gold)}
+  .tarjeta b{display:block;font:400 1rem/1.2 var(--font-display);margin-bottom:2px;color:var(--ruby-dark)}
+
+  /* Categorías */
+  .section__head{margin-bottom:var(--s8)}
+  .section__head p{margin-top:var(--s3)}
+  .cats{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .cat{display:grid;grid-template-columns:120px 1fr;gap:var(--s4);align-items:center;padding-block:var(--s4);border-bottom:1px solid var(--line)}
+  .cat img{width:120px;height:140px;object-fit:cover;border-radius:4px;background:var(--stone)}
+  .cat h3{margin-bottom:var(--s1)}
+  .cat p{font-size:.875rem;color:var(--ink-soft)}
+  .also{margin-top:var(--s6);color:var(--ink-soft);max-width:52ch}
+
+  /* Galería: la fila de fotos se desliza con el dedo */
+  .gallery{background:var(--stone)}
+  .gallery__head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s4)}
+  .arrows{display:none;gap:var(--s2)}
+  .arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--marble);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background-color 150ms var(--ease-out)}
+  .arrow:hover{background:#fff}
+  .arrow svg{width:20px;height:20px}
+  .strip{display:flex;gap:var(--s4);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--s6);
+    padding:0 var(--s6) var(--s4);margin-top:var(--s8);-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--ruby) transparent}
+  .strip figure{flex:none;scroll-snap-align:start}
+  .strip img{height:380px;width:auto;max-width:none;border-radius:4px;background:var(--marble)}
+  .strip figcaption{margin-top:var(--s2);font-size:.875rem;color:var(--ink-soft);max-width:28ch}
+  .hint{margin-top:var(--s2);padding-inline:var(--s6)}
+
+  /* Cómo pedir */
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s8);counter-reset:paso}
+  .step{display:grid;grid-template-columns:48px 1fr;gap:var(--s4);align-items:start}
+  .step::before{counter-increment:paso;content:counter(paso);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;
+    border:1px solid var(--ruby);color:var(--ruby);font:400 1.25rem/1 var(--font-display)}
+  .step h3{margin-bottom:var(--s2);padding-top:var(--s2)}
+  .step p{color:var(--ink-soft);max-width:44ch}
+  .step .tarjeta{position:relative;left:auto;bottom:auto;margin-top:var(--s4);transform:rotate(-1.5deg);max-width:260px;font-size:.875rem}
+
+  /* Reseñas */
+  .score{display:flex;align-items:center;gap:var(--s4);margin-top:var(--s6)}
+  .score__n{font:400 3rem/1 var(--font-display);color:var(--ruby)}
+  .score .stars svg{width:20px;height:20px}
+  .score p{font-size:.875rem;color:var(--ink-soft);margin-top:var(--s1)}
+  .reviews{display:grid;gap:var(--s6);margin-top:var(--s8)}
+  .review{padding:var(--s6);background:#fff;border:1px solid var(--line);border-radius:4px}
+  .review blockquote{font-size:1rem;line-height:1.6}
+  .review figcaption{margin-top:var(--s4);font-weight:500;font-size:.875rem}
+  .review figcaption span{display:block;font-weight:400;color:var(--ink-soft)}
+
+  /* Cierre */
+  .closing{background:var(--wine);color:var(--marble);text-align:left}
+  .closing h2{max-width:14ch}
+  .closing p{margin-top:var(--s4);color:rgba(246,244,242,.78);max-width:44ch}
+  .closing__cta{margin-top:var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4)}
+  .closing .link{color:var(--marble)}
+  .contact{margin-top:var(--s12);padding-top:var(--s6);border-top:1px solid rgba(246,244,242,.18);font-size:.875rem;color:rgba(246,244,242,.78);display:grid;gap:var(--s1)}
+  /* AQUÍ IRÁN: horario de atención, zonas de domicilio y rangos de precio, cuando el dueño los confirme. */
+  .foot{background:#2a0b12;color:rgba(246,244,242,.65);padding-block:var(--s6) 96px}
+
+  /* WhatsApp flotante */
+  .float{position:fixed;right:var(--s4);bottom:var(--s4);z-index:10;display:inline-flex;align-items:center;gap:var(--s2);min-height:56px;padding:0 var(--s6) 0 var(--s4);
+    background:var(--ruby);color:#fff;border-radius:999px;font-weight:500;text-decoration:none;box-shadow:0 4px 24px rgba(58,16,25,.07);transition:background-color 150ms var(--ease-out)}
+  .float:hover{background:var(--ruby-dark)}
+  .float svg{width:24px;height:24px}
+
+  /* Movimiento: solo la entrada de la foto de portada */
+  @media (prefers-reduced-motion:no-preference){
+    .hero__photo img{animation:foto-in 300ms var(--ease-out) both}
+    .hero .tarjeta{animation:tarjeta-in 300ms var(--ease-out) 200ms both}
+    @keyframes foto-in{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+    @keyframes tarjeta-in{from{opacity:0;transform:translateY(8px) rotate(-4deg)}to{opacity:1;transform:rotate(-4deg)}}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* Tablet / escritorio */
+  @media (min-width:768px){
+    h1{font-size:4rem}
+    h2{font-size:2.5rem}
+    .section{padding-block:var(--s24)}
+    .wrap{padding-inline:var(--s8)}
+    .hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:var(--s12);padding-block:var(--s12) var(--s24)}
+    .hero__cta{flex-direction:row;align-items:center;gap:var(--s6)}
+    .tarjeta{left:-32px;bottom:40px;max-width:200px}
+    .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s8);border-top:0}
+    .cat{grid-template-columns:1fr;border-bottom:0;padding-block:0;align-items:start}
+    .cat img{width:100%;height:auto;aspect-ratio:4/5}
+    .arrows{display:flex}
+    .strip{padding-inline:max(var(--s8),calc((100vw - var(--wide))/2 + var(--s8)));scroll-padding-inline:max(var(--s8),calc((100vw - var(--wide))/2 + var(--s8)))}
+    .strip img{height:480px}
+    .hint{display:none}
+    .steps{grid-template-columns:repeat(3,1fr);gap:var(--s8)}
+    .step{grid-template-columns:1fr;gap:var(--s4)}
+    .reviews{grid-template-columns:1fr 1fr}
+    .closing .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s12);align-items:end}
+    .contact{margin-top:0;border-top:0;padding-top:0}
+  }
+
+  /* ---------- Interacción al hacer scroll ---------- */
+  .bar{position:sticky;top:0;z-index:20;transition:box-shadow 150ms var(--ease-out)}
+  .bar.is-scrolled{box-shadow:0 1px 0 rgba(246,244,242,.16)}
+  .progress{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:30;pointer-events:none}
+  .wrap .hint{padding-inline:0}
+  .hero{padding-top:var(--s8)}
+
+  /* Etiqueta de WhatsApp: aviso, globo y latido */
+  .float{overflow:visible}
+  .float__badge{position:absolute;top:-6px;left:-4px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:11px;background:var(--gold);color:var(--wine);font-size:.75rem;font-weight:600;line-height:1}
+  .float__badge.is-off{display:none}
+  .float__bubble{position:absolute;right:0;bottom:calc(100% + var(--s3));width:max-content;max-width:232px;padding:var(--s3) var(--s4);background:#fff;color:var(--ink);
+    font-size:.875rem;font-weight:400;line-height:1.4;border:1px solid var(--line);border-radius:12px 12px 4px 12px;box-shadow:0 4px 24px rgba(58,16,25,.07);
+    opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+  .float.say .float__bubble{opacity:1;transform:none}
+  .btn:active,.float:active{transform:scale(.97)}
+
+  /* Línea que se dibuja en "Cómo pedir" */
+  .steps{position:relative}
+  .steps::before,.steps::after{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:var(--line)}
+  .steps::after{background:var(--ruby);transform:scaleY(var(--p,0));transform-origin:top}
+  .step{position:relative;z-index:1}
+  .step::before{background:var(--marble);transition:background-color 300ms var(--ease-out),color 300ms var(--ease-out)}
+  .step.on::before{background:var(--ruby);color:#fff}
+
+  /* Galería: la foto del centro se ve más grande */
+  .strip figure{transform-origin:50% 100%;will-change:transform}
+  .strip-progress{height:3px;background:var(--line);border-radius:2px;margin-top:var(--s4);overflow:hidden}
+  .strip-progress i{display:block;height:100%;width:30%;background:var(--ruby);border-radius:2px;transform-origin:left}
+  .cat img{transition:transform 200ms var(--ease-out)}
+  @media (hover:hover){.cat:hover img{transform:translateY(-4px)}}
+
+  /* Reseñas: se deslizan en el celular */
+  .reviews{display:flex;gap:var(--s4);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--s6) * -1);padding:0 var(--s6) var(--s4);scroll-padding-inline:var(--s6);scrollbar-width:none}
+  .reviews::-webkit-scrollbar{display:none}
+  .review{flex:0 0 86%;scroll-snap-align:center;min-width:0}
+
+  @media (min-width:768px){
+    .steps::before,.steps::after{left:24px;right:24px;top:23px;bottom:auto;width:auto;height:2px}
+    .steps::after{transform:scaleX(var(--p,0));transform-origin:left}
+    .reviews{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin-inline:0;padding:0}
+    .review{flex:none}
+    .float__bubble{max-width:280px}
+  }
+
+  /* Entradas al hacer scroll (solo si no pidió menos movimiento) */
+  .js .rv{opacity:0;transform:translateY(24px);transition:opacity 300ms var(--ease-out),transform 300ms var(--ease-out);transition-delay:calc(var(--i,0) * 100ms)}
+  .js .rv.in{opacity:1;transform:none}
+  .hero__photo{translate:0 var(--py,0px)}
+  .hero .tarjeta{translate:0 var(--ty,0px)}
+
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes ring{0%{box-shadow:0 0 0 0 rgba(201,162,79,.7)}70%,100%{box-shadow:0 0 0 18px rgba(201,162,79,0)}}
+    @keyframes wiggle{0%,72%,100%{rotate:0deg}76%{rotate:-14deg}80%{rotate:12deg}84%{rotate:-10deg}88%{rotate:6deg}92%{rotate:0deg}}
+    .float{animation:ring 2.6s ease-out infinite}
+    .float svg{animation:wiggle 5s ease-in-out infinite}
+    .hero__cta .btn,.closing .btn{animation:ring 2.6s ease-out 1s infinite}
+  }
+  /* ---------- Modo GSAP (solo si carga la librería y no se pidió menos movimiento) ---------- */
+  .gs{scroll-behavior:auto}
+  .gs .hero h1,.gs .hero .lead,.gs .hero__cta,.gs .hero__photo img,.gs .hero .tarjeta{visibility:hidden}
+  .gs .hero__photo img,.gs .hero .tarjeta{animation:none}
+  .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+  .wi{display:inline-block}
+  .gs #trabajos{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .gs #trabajos .strip{overflow:visible;scroll-snap-type:none;width:max-content;max-width:none;margin-top:var(--s6);padding-bottom:0}
+  .gs #trabajos .arrows{display:none}
+  .gs .strip img{height:min(380px,46svh)}
+  .t-rest{visibility:hidden}
+  @media (min-width:768px){.gs .strip img{height:min(480px,52svh)}}
+  @media (prefers-reduced-motion:reduce){
+    .progress,.hero__photo,.hero .tarjeta{translate:none}
+    .float__bubble{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="bar top">
+  <div class="wrap top__bar">
+    <a class="brand" href="#inicio">Lazo & Corazón</a>
+    <a class="btn" href="https://wa.me/573000000000?text=Hola%20Lazo%20y%20Coraz%C3%B3n%2C%20quiero%20cotizar%20un%20detalle" aria-label="Escribir por WhatsApp a Lazo & Corazón">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.88.9-3-.2-.31a8.2 8.2 0 1 1 6.88 3.76Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.55.12-.17.25-.64.8-.78.96-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.36-1.69c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<section class="top herosec">
+  <div class="wrap hero" id="inicio">
+    <div>
+      <h1>Sorprende en cada ocasión</h1>
+      <p class="lead">Regalos, desayunos sorpresa y arreglos en Piedecuesta. Todo llega con tarjeta, mensaje y moño.</p>
+      <div class="hero__cta">
+        <a class="btn" href="https://wa.me/573000000000?text=Hola%20Lazo%20y%20Coraz%C3%B3n%2C%20quiero%20cotizar%20un%20detalle">Cotiza por WhatsApp</a>
+        <div class="rating">
+          <span class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7L12 2Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7L12 2Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7L12 2Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7L12 2Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+          </span>
+          <span>5,0 en Google, 120 reseñas de ejemplo</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__photo">
+      <img src="img/globos-arco.webp" width="1100" height="1352" alt="Arco de globos rojos y dorados con un oso de peluche, vino y chocolates en una caja de madera">
+      <div class="tarjeta"><b>Con tarjeta</b>y un mensaje escrito por ti</div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- Categorías -->
+  <section class="section" id="regalos" aria-labelledby="t-regalos">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="t-regalos">Elige tu detalle</h2>
+        <p class="lead">Cumpleaños, aniversarios y más. Dinos la ocasión y lo armamos contigo.</p>
+      </div>
+      <ul class="cats">
+        <li>
+          <a class="cat" href="https://wa.me/573000000000?text=Hola%20Lazo%20y%20Coraz%C3%B3n%2C%20quiero%20cotizar%20un%20detalle%20con%20peluche" style="text-decoration:none">
+            <img src="img/oso-cumple.webp" width="1100" height="1466" loading="lazy" style="object-position:50% 45%" alt="Caja de madera con oso de peluche, globo de corazón y golosinas">
+            <div>
+              <h3>Detalles con peluches</h3>
+              <p>Osos y peluches con globos, golosinas y tarjeta.</p>
+              <span class="link">Cotiza por WhatsApp</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="cat" href="https://wa.me/573000000000?text=Hola%20Lazo%20y%20Coraz%C3%B3n%2C%20quiero%20cotizar%20un%20arreglo%20floral" style="text-decoration:none">
+            <img src="img/rosas-corazon.webp" width="1041" height="1280" loading="lazy" style="object-position:35% 65%" alt="Rosas rojas en caja negra con moño, globo de corazón y un oso de peluche">
+            <div>
+              <h3>Arreglos florales</h3>
+              <p>Rosas en caja con globo y mensaje.</p>
+              <span class="link">Cotiza por WhatsApp</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="cat" href="https://wa.me/573000000000?text=Hola%20Lazo%20y%20Coraz%C3%B3n%2C%20quiero%20cotizar%20una%20bandeja%20dulce" style="text-decoration:none">
+            <img src="img/dulces-kuromi.webp" width="1100" height="1020" loading="lazy" style="object-position:70% 50%" alt="Ramo de dulces y malvaviscos en papel morado junto a un peluche de Kuromi">
+            <div>
+              <h3>Bandejas dulces</h3>
+              <p>Ramos y bandejas de dulces para regalar.</p>
+              <span class="link">Cotiza por WhatsApp</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+      <p class="also">¿Buscas algo para el desayuno? También armamos desayunos sorpresa. <a class="link" href="https://wa.me/573000000000?text=Hola%20Lazo%20y%20Coraz%C3%B3n%2C%20quiero%20cotizar%20un%20desayuno%20sorpresa">Pregunta por WhatsApp</a></p>
+      <!-- PRECIOS: aquí irían los rangos de precio por categoría ("desde $X") cuando el dueño los confirme. -->
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section class="section gallery" id="trabajos" aria-labelledby="t-trabajos">
+    <div class="wrap gallery__head">
+      <div>
+        <h2 id="t-trabajos">Así llegan</h2>
+        <p class="lead" style="margin-top:12px">Algunos de sus trabajos.</p>
+      </div>
+      <div class="arrows">
+        <button class="arrow" type="button" data-dir="-1" aria-label="Ver foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="arrow" type="button" data-dir="1" aria-label="Ver foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="strip" tabindex="0" role="region" aria-label="Galería de trabajos, desliza para ver más">
+      <figure><img src="img/globos-arco.webp" width="1100" height="1352" loading="lazy" alt="Arco de globos rojos y dorados con oso, vino y chocolates"><figcaption>Arco de globos con oso, vino y chocolates</figcaption></figure>
+      <figure><img src="img/oso-cumple.webp" width="1100" height="1466" loading="lazy" alt="Caja de madera con oso, globo de corazón y golosinas, con tarjeta de cumpleaños"><figcaption>Oso y golosinas con tarjeta de cumpleaños</figcaption></figure>
+      <figure><img src="img/rosas-corazon.webp" width="1041" height="1280" loading="lazy" alt="Rosas rojas en caja con globo de corazón y oso de peluche"><figcaption>Rosas en caja con globo de corazón</figcaption></figure>
+      <figure><img src="img/oso-vino.webp" width="960" height="1280" loading="lazy" alt="Oso naranja, vino y chocolates Ferrero Rocher en caja de madera"><figcaption>Oso, vino y chocolates en caja de madera</figcaption></figure>
+      <figure><img src="img/dulces-kuromi.webp" width="1100" height="1020" loading="lazy" alt="Ramo de dulces y malvaviscos con peluche de Kuromi"><figcaption>Ramo de dulces con peluche</figcaption></figure>
+    </div>
+    <div class="wrap"><div class="strip-progress" aria-hidden="true"><i></i></div></div>
+    <p class="meta hint">Desliza para ver más fotos</p>
+  </section>
+
+  <!-- Cómo pedir -->
+  <section class="section" id="como-pedir" aria-labelledby="t-pedir">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="t-pedir">Cómo pedir</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div>
+            <h3>Escribes por WhatsApp</h3>
+            <p>Cuéntanos para quién es y en qué ocasión. Te respondemos por el mismo chat.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div>
+            <h3>Eliges y personalizas</h3>
+            <p>Escoges el detalle y escribes el mensaje que irá en la tarjeta.</p>
+            <div class="tarjeta"><b>Feliz cumpleaños</b><span class="typed">Aquí va tu mensaje, con tus palabras.</span></div>
+          </div>
+        </li>
+        <li class="step">
+          <div>
+            <h3>Te lo entregamos</h3>
+            <p>Lo recibe con su moño y su tarjeta, listo para sorprender.</p>
+            <!-- ENTREGA: aquí irían las zonas de domicilio y los tiempos cuando el dueño los confirme. -->
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Reseñas -->
+  <section class="section gallery" id="resenas" aria-labelledby="t-resenas">
+    <div class="wrap">
+      <h2 id="t-resenas">Lo que dicen sus clientes</h2>
+      <div class="score">
+        <span class="score__n" data-count="5" data-dec="1">5,0</span>
+        <div>
+          <span class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7L12 2Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7L12 2Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7L12 2Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7L12 2Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7L12 2Z"/></svg>
+          </span>
+          <p><span data-count="120">120</span> reseñas en Google (ejemplo)</p>
+        </div>
+      </div>
+      <!-- RESEÑAS: aquí van las reseñas reales del cliente, con su permiso. -->
+      <div class="reviews">
+        <figure class="review"><blockquote>“Llegó puntual y todo estaba tal como lo pedí. La tarjeta quedó preciosa, la recomiendo.”</blockquote><figcaption>Cliente A.<span>Reseña de ejemplo</span></figcaption></figure>
+        <figure class="review"><blockquote>“Muy lindos y bien armados, se nota el cuidado en cada detalle. Volveré a pedir.”</blockquote><figcaption>Cliente B.<span>Reseña de ejemplo</span></figcaption></figure>
+        <figure class="review"><blockquote>“Todo fue rápido por WhatsApp y me ayudaron a escoger el mensaje para la tarjeta.”</blockquote><figcaption>Cliente C.<span>Reseña de ejemplo</span></figcaption></figure>
+        <figure class="review"><blockquote>“Me encantó el resultado y la atención fue muy amable. Quedé muy satisfecha con la entrega.”</blockquote><figcaption>Cliente D.<span>Reseña de ejemplo</span></figcaption></figure>
+      </div>
+      <p class="meta hint">Desliza para leer más reseñas</p>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="section closing" id="contacto" aria-labelledby="t-cierre">
+    <div class="wrap">
+      <div>
+        <h2 id="t-cierre">¿Qué quieres regalar?</h2>
+        <p>Escríbenos y cuéntanos la ocasión. Te ayudamos a armarlo a tu gusto.</p>
+        <div class="closing__cta">
+          <a class="btn btn--light" href="https://wa.me/573000000000?text=Hola%20Lazo%20y%20Coraz%C3%B3n%2C%20quiero%20cotizar%20un%20detalle">Cotiza por WhatsApp</a>
+          <a class="link" href="#" rel="noopener">Mira más trabajos en Instagram</a>
+        </div>
+      </div>
+      <div class="contact">
+        <span>Lazo & Corazón, Piedecuesta, Santander</span>
+        <span>WhatsApp 300 000 0000</span>
+        <span>Instagram @lazoycorazon</span>
+        <!-- HORARIO: aquí iría el horario de atención cuando el dueño lo confirme. -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap meta">Demo de diseño. El nombre, el teléfono y las reseñas son de ejemplo.</div>
+</footer>
+
+<a class="float" href="https://wa.me/573000000000?text=Hola%20Lazo%20y%20Coraz%C3%B3n%2C%20quiero%20cotizar%20un%20detalle" aria-label="Escribir por WhatsApp a Lazo & Corazón">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.08.88.9-3-.2-.31a8.2 8.2 0 1 1 6.88 3.76Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.55.12-.17.25-.64.8-.78.96-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.36-1.69c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.14-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>
+  Escríbenos
+  <span class="float__badge" aria-hidden="true">1</span>
+  <span class="float__bubble" aria-hidden="true">¿Qué detalle buscas? Escríbenos y lo armamos contigo.</span>
+</a>
+
+<!-- GSAP + ScrollTrigger. Si no cargan, la página sigue funcionando con el movimiento simple de abajo. -->
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+
+<script>
+  (function(){
+    var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var G=!reduce&&!!(window.gsap&&window.ScrollTrigger); // GSAP disponible: él maneja el movimiento
+    if(!G)document.documentElement.classList.remove('gs');
+    var bar=$('.bar'), prog=$('.progress'), photo=$('.hero__photo'), tarj=$('.hero .tarjeta'),
+        steps=$('.steps'), stepEls=$$('.step'), strip=$('.strip'), thumb=$('.strip-progress i'),
+        figs=$$('.strip figure'), fl=$('.float'), badge=$('.float__badge');
+
+    // Flechas de la galería (escritorio). En el celular se desliza con el dedo.
+    $$('.arrow').forEach(function(b){
+      b.addEventListener('click',function(){
+        strip.scrollBy({left:Number(b.dataset.dir)*strip.clientWidth*0.6,behavior:reduce?'auto':'smooth'});
+      });
+    });
+
+    // Globo de la etiqueta de WhatsApp
+    var bubbleTimer;
+    function say(ms){
+      fl.classList.add('say'); clearTimeout(bubbleTimer);
+      bubbleTimer=setTimeout(function(){fl.classList.remove('say')},ms||6000);
+    }
+    fl.addEventListener('click',function(){badge.classList.add('is-off')});
+
+    // Barra de progreso, barra fija, parallax y línea de pasos
+    var ticking=false, said=false;
+    function frame(){
+      ticking=false;
+      var y=window.scrollY, vh=window.innerHeight, max=document.documentElement.scrollHeight-vh;
+      prog.style.transform='scaleX('+(max>0?Math.min(y/max,1):0)+')';
+      bar.classList.toggle('is-scrolled',y>8);
+      if(!said && y>240){said=true; say(7000);}
+      if(!reduce&&!G){
+        if(y<1000){
+          photo.style.setProperty('--py',(-y*0.07).toFixed(1)+'px');
+          tarj.style.setProperty('--ty',(y*0.06).toFixed(1)+'px');
+        }
+        var r=steps.getBoundingClientRect();
+        var p=Math.max(0,Math.min(1,(vh*0.7-r.top)/r.height));
+        steps.style.setProperty('--p',p.toFixed(3));
+        stepEls.forEach(function(s){s.classList.toggle('on',s.getBoundingClientRect().top<vh*0.72)});
+      }
+    }
+    window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+    window.addEventListener('resize',frame);
+    frame();
+
+    // Galería: la foto del centro se ve más grande; barra de avance
+    function stripFrame(){
+      if(G)return;
+      var cw=strip.clientWidth, sw=strip.scrollWidth;
+      thumb.style.width=(cw/sw*100)+'%';
+      thumb.style.transform='translateX('+(strip.scrollLeft/cw*100)+'%)';
+      if(reduce)return;
+      var c=strip.getBoundingClientRect(); var mid=c.left+cw/2;
+      figs.forEach(function(f){
+        var b=f.getBoundingClientRect();
+        var d=Math.min(Math.abs(b.left+b.width/2-mid)/(cw*0.6),1);
+        f.style.transform='scale('+(1-d*0.07).toFixed(3)+')';
+        f.style.opacity=(1-d*0.4).toFixed(2);
+      });
+    }
+    strip.addEventListener('scroll',function(){requestAnimationFrame(stripFrame)},{passive:true});
+    window.addEventListener('resize',stripFrame);
+    window.addEventListener('load',stripFrame);
+    stripFrame();
+
+    // Entradas suaves al llegar a cada parte
+    function countUp(el){
+      var to=parseFloat(el.dataset.count), dec=Number(el.dataset.dec||0), t0=null, dur=1000;
+      function step(t){
+        if(!t0)t0=t; var k=Math.min((t-t0)/dur,1), e=1-Math.pow(1-k,3);
+        el.textContent=(to*e).toFixed(dec).replace('.',','); if(k<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      setTimeout(function(){el.textContent=to.toFixed(dec).replace('.',',')},dur+200); // por si la pestaña estaba en segundo plano
+    }
+    if(!reduce && !G && 'IntersectionObserver' in window){
+      [['.hero h1,.hero .lead,.hero__cta'],['.section__head,.also,.gallery__head,.strip,.score,.reviews,.closing h2,.closing p,.closing__cta,.contact'],['.cat'],['.step']]
+        .forEach(function(g){$$(g[0]).forEach(function(el,i){el.classList.add('rv');el.style.setProperty('--i',i%3)})});
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(!e.isIntersecting)return;
+          e.target.classList.add('in'); io.unobserve(e.target);
+          if(e.target.classList.contains('score')){$$('[data-count]').forEach(countUp);}
+          if(e.target.classList.contains('reviews')&&said){say(6000);}
+        });
+      },{threshold:0.15,rootMargin:'0px 0px -6% 0px'});
+      $$('.rv').forEach(function(el){io.observe(el)});
+    }
+  })();
+</script>
+
+<script>
+/* Movimiento con GSAP: una escena por sección */
+(function(){
+  if(!(window.gsap&&window.ScrollTrigger)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  gsap.registerPlugin(ScrollTrigger);
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var out='power3.out', wide=matchMedia('(min-width:768px)').matches;
+
+  // Parte un título en palabras que suben desde una máscara
+  function split(el){
+    var t=el.textContent.trim().replace(/\s+/g,' ');
+    el.setAttribute('aria-label',t);
+    el.innerHTML=t.split(' ').map(function(w){return '<span class="w" aria-hidden="true"><span class="wi">'+w+'</span></span>'}).join(' ');
+    return $$('.wi',el);
+  }
+
+  /* 1. Portada: la foto se abre, el título sube palabra por palabra, la tarjeta cae */
+  var h1w=split($('.hero h1'));
+  gsap.set(h1w,{yPercent:115});
+  gsap.set(['.hero h1','.hero .lead','.hero__cta','.hero__photo img','.hero .tarjeta'],{visibility:'visible'});
+  gsap.timeline({defaults:{ease:out}})
+    .fromTo('.hero__photo img',{clipPath:'inset(100% 0% 0% 0%)',scale:1.25},{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.3,ease:'power4.inOut'},0)
+    .to(h1w,{yPercent:0,duration:.9,stagger:.08},.2)
+    .from('.hero .lead',{y:24,autoAlpha:0,duration:.7},.7)
+    .from('.hero__cta',{y:24,autoAlpha:0,duration:.7},.85)
+    .from('.hero .tarjeta',{y:60,rotate:12,autoAlpha:0,duration:.9,ease:'back.out(1.5)'},1.1);
+  gsap.to('.hero__photo',{y:-48,ease:'none',scrollTrigger:{trigger:'.herosec',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero .wrap > div:first-child, .hero > div:first-child',{y:-24,ease:'none',scrollTrigger:{trigger:'.herosec',start:'top top',end:'bottom top',scrub:true}});
+
+  /* 2. Títulos de todas las secciones */
+  $$('main h2').forEach(function(h){
+    var w=split(h);
+    gsap.from(w,{yPercent:115,duration:.85,stagger:.07,ease:out,scrollTrigger:{trigger:h,start:'top 88%',once:true}});
+  });
+  $$('.section__head .lead,.also,.closing p,.closing__cta,.contact span').forEach(function(el,i){
+    gsap.from(el,{y:24,autoAlpha:0,duration:.7,ease:out,delay:.15,scrollTrigger:{trigger:el,start:'top 92%',once:true}});
+  });
+
+  /* 3. Categorías: la foto se descubre y el texto sube */
+  $$('.cat').forEach(function(c,i){
+    var img=$('img',c), txt=$$('h3,p,.link',c);
+    gsap.timeline({delay:wide?i*.12:0,scrollTrigger:{trigger:c,start:'top 90%',once:true}})
+      .fromTo(img,{clipPath:'inset(0% 0% 100% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.9,ease:'power3.inOut'})
+      .from(txt,{y:24,autoAlpha:0,duration:.6,stagger:.08,ease:out},.25);
+  });
+
+  /* 4. Galería: al bajar, la fila de fotos avanza sola (el scroll vertical la mueve de lado) */
+  var sec=$('#trabajos'), strip=$('.strip'), thumb=$('.strip-progress i'), figs=$$('.strip figure');
+  strip.removeAttribute('tabindex'); strip.removeAttribute('role');
+  $('.hint',sec).textContent='Sigue bajando para ver más fotos';
+  function focusFigs(){
+    var mid=window.innerWidth/2;
+    figs.forEach(function(f){
+      var b=f.getBoundingClientRect(), d=Math.min(Math.abs(b.left+b.width/2-mid)/(window.innerWidth*.6),1);
+      gsap.set(f,{scale:1-d*.07,opacity:1-d*.4,transformOrigin:'50% 100%'});
+    });
+  }
+  function dist(){return Math.max(strip.scrollWidth-window.innerWidth,0)}
+  gsap.to(strip,{x:function(){return -dist()},ease:'none',scrollTrigger:{
+    trigger:sec,start:'top top+=64',end:function(){return '+='+dist()},pin:true,scrub:.5,anticipatePin:1,invalidateOnRefresh:true,
+    onRefresh:focusFigs,
+    onUpdate:function(s){
+      var r=Math.min(window.innerWidth/strip.scrollWidth,1);
+      thumb.style.width=(r*100)+'%';
+      thumb.style.transform='translateX('+(s.progress*(1/r-1)*100)+'%)';
+      focusFigs();
+    }}});
+  gsap.from('#trabajos .gallery__head',{y:24,autoAlpha:0,duration:.7,ease:out,scrollTrigger:{trigger:sec,start:'top 85%',once:true}});
+
+  /* 5. Cómo pedir: la línea se dibuja, cada paso se enciende y el mensaje se escribe solo */
+  var steps=$('.steps');
+  gsap.fromTo(steps,{'--p':0},{'--p':1,ease:'none',scrollTrigger:{trigger:steps,start:'top 70%',end:'bottom 70%',scrub:true}});
+  $$('.step').forEach(function(s){
+    ScrollTrigger.create({trigger:s,start:'top 72%',onEnter:function(){s.classList.add('on')},onLeaveBack:function(){s.classList.remove('on')}});
+    gsap.from($('div',s),{y:32,autoAlpha:0,duration:.7,ease:out,scrollTrigger:{trigger:s,start:'top 85%',once:true}});
+  });
+  var typed=$('.typed'), full=typed.textContent, o={n:0}, tarj=typed.parentNode;
+  typed.setAttribute('aria-label',full);
+  typed.innerHTML='<span class="t-shown" aria-hidden="true"></span><span class="t-rest" aria-hidden="true">'+full+'</span>';
+  var shown=$('.t-shown',typed), rest=$('.t-rest',typed);
+  gsap.from(tarj,{y:36,rotate:7,autoAlpha:0,duration:.8,ease:'back.out(1.4)',scrollTrigger:{trigger:tarj,start:'top 88%',once:true}});
+  gsap.to(o,{n:full.length,duration:2,ease:'none',delay:.5,onUpdate:function(){
+    var k=Math.round(o.n); shown.textContent=full.slice(0,k); rest.textContent=full.slice(k);
+  },scrollTrigger:{trigger:tarj,start:'top 88%',once:true}});
+
+  /* 6. Reseñas: estrellas que se encienden, cifras que cuentan, tarjetas que entran */
+  gsap.from('.score .stars svg',{scale:0,rotate:-40,duration:.5,stagger:.1,ease:'back.out(2.4)',transformOrigin:'50% 50%',scrollTrigger:{trigger:'.score',start:'top 90%',once:true}});
+  $$('[data-count]').forEach(function(el){
+    var to=parseFloat(el.dataset.count), dec=Number(el.dataset.dec||0), v={n:0};
+    el.textContent=(0).toFixed(dec).replace('.',',');
+    gsap.to(v,{n:to,duration:1.4,ease:'power2.out',onUpdate:function(){el.textContent=v.n.toFixed(dec).replace('.',',')},scrollTrigger:{trigger:'.score',start:'top 90%',once:true}});
+  });
+  gsap.from('.review',{y:56,autoAlpha:0,rotate:function(i){return i%2?2.5:-2.5},duration:.9,stagger:.14,ease:out,clearProps:'transform',scrollTrigger:{trigger:'.reviews',start:'top 88%',once:true}});
+
+  /* 7. Botones: siguen al dedo o al cursor un poquito, y el de WhatsApp entra desde abajo */
+  gsap.from('.float',{y:110,autoAlpha:0,duration:.9,delay:2,ease:'back.out(1.5)'});
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    $$('.btn').forEach(function(b){
+      var xT=gsap.quickTo(b,'x',{duration:.4,ease:'power3'}), yT=gsap.quickTo(b,'y',{duration:.4,ease:'power3'});
+      b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();xT((e.clientX-r.left-r.width/2)*.25);yT((e.clientY-r.top-r.height/2)*.35)});
+      b.addEventListener('mouseleave',function(){xT(0);yT(0)});
+    });
+  }
+  window.addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>
