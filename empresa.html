@@ -111,9 +111,11 @@ button{font:inherit;color:inherit}
 .hz-head{padding-block:clamp(3rem,7vw,5rem) 0}
 .hz-head h2{font-size:clamp(2.2rem,6vw,4.6rem);margin:0 0 10px}
 .hz-head p{color:rgba(255,255,255,.6);margin:0;max-width:48ch}
-.hz-pin{min-height:100svh;display:grid;align-items:center}
-.hz-track{display:flex;gap:clamp(20px,3vw,48px);padding-block:36px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));width:max-content}
-.pn{width:min(78vw,980px);flex:none;display:grid;grid-template-columns:1.5fr .6fr;gap:22px;align-items:end;position:relative}
+.hz-pin{position:relative}
+.hz-track{display:flex;gap:clamp(20px,3vw,48px);padding-block:36px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.hz-track::-webkit-scrollbar{display:none}
+.hz-track.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.pn{width:min(76vw,940px);flex:none;scroll-snap-align:start;display:grid;grid-template-columns:1.5fr .6fr;gap:22px;align-items:end;position:relative}
 .pn .shot{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:16/10;background:var(--char-2)}
 .pn .shot img{width:112%;max-width:none;height:100%;object-fit:cover;object-position:top left}
 .pn .side{display:grid;gap:14px;align-content:end}
@@ -129,7 +131,16 @@ button{font:inherit;color:inherit}
 .intro-pn{width:min(60vw,520px);flex:none;display:grid;align-content:center;gap:16px}
 .intro-pn h3{font-size:clamp(1.8rem,3.6vw,2.8rem);margin:0}
 .intro-pn p{color:rgba(255,255,255,.65);margin:0}
-.hz-bar{height:3px;background:rgba(255,255,255,.15);margin-top:8px}
+.hz-ctrl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hz-ctrl .arr{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.hz-ctrl .arr:hover{background:#fff;color:var(--char)}
+.hz-ctrl .pp{border:1.5px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:99px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer}
+.dots{display:flex;gap:8px;margin-left:auto}
+.dots button{width:34px;height:6px;border-radius:99px;border:0;background:rgba(255,255,255,.25);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.dots button[aria-current="true"]{background:rgba(255,255,255,.25)}
+.dots button i{position:absolute;inset:0;background:var(--sign);transform:scaleX(0);transform-origin:left}
+.dots button[aria-current="true"] i{transform:scaleX(var(--prog,1))}
+.hz-bar{display:none}
 .hz-bar i{display:block;height:100%;width:100%;background:var(--sign);transform:scaleX(0);transform-origin:left}
 
 dialog.vp{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;overflow:visible}
@@ -163,6 +174,9 @@ dialog.vp::backdrop{background:rgba(10,9,8,.82);backdrop-filter:blur(4px)}
 .sum .tot{font-stretch:125%;font-weight:900;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;font-variant-numeric:tabular-nums}
 .sum .tot small{font-stretch:100%;font-weight:500;font-size:14px;opacity:.65}
 .sum ul{margin:0;padding-left:18px;color:rgba(255,255,255,.75);font-size:15px;display:grid;gap:4px}
+.mode{display:flex;gap:6px;background:rgba(255,255,255,.1);border-radius:99px;padding:4px;justify-self:start;flex-wrap:wrap}
+.mode button{border:0;background:none;color:#fff;font-weight:700;font-size:13px;padding:8px 14px;border-radius:99px;cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--sign);color:var(--ink)}
 .sum .pay{font-size:14px;color:rgba(255,255,255,.6);border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
 
 /* 5 · proceso */
@@ -222,12 +236,11 @@ footer{background:var(--char);color:rgba(255,255,255,.6);overflow:hidden}
   .nav a:not(.btn){display:none}
 }
 @media (max-width:900px){
-  .hz-pin{display:block;min-height:0}
-  .hz-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:30px}
-  .pn{width:84vw;scroll-snap-align:center;grid-template-columns:1fr}
+
+  .pn{width:84vw;grid-template-columns:1fr}
   .pn .side{grid-template-columns:auto 1fr;align-items:end;gap:14px}
   .pn .shot img{width:100%}
-  .intro-pn{width:78vw;scroll-snap-align:center}
+  .intro-pn{width:78vw}
   .hz-bar{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
@@ -310,7 +323,7 @@ footer{background:var(--char);color:rgba(255,255,255,.6);overflow:hidden}
 
   <!-- 3 · trabajos -->
   <section class="hz" id="trabajos">
-    <div class="hz-head g"><div class="max"><div class="kicker" style="color:rgba(255,255,255,.55)">Trabajos</div><h2 class="wide">Páginas que puede abrir ahora</h2><p>Toque “Vista rápida” para abrir cada una dentro de un teléfono y bajarla con el dedo.</p></div></div>
+    <div class="hz-head g"><div class="max"><div class="kicker" style="color:rgba(255,255,255,.55)">Trabajos</div><h2 class="wide">Páginas que puede abrir ahora</h2><p>Se mueve sola: hay más páginas hacia el lado. Toque “Vista rápida” para abrir cada una dentro de un teléfono y bajarla con el dedo.</p></div></div>
     <div class="hz-pin" id="hzPin">
       <div class="hz-track" id="hzTrack">
         <article class="pn" data-key="zonagrind">
@@ -360,7 +373,7 @@ footer{background:var(--char);color:rgba(255,255,255,.6);overflow:hidden}
         </article>
       </div>
     </div>
-    <div class="hz-head g" style="padding-block:0 30px"><div class="max"><div class="hz-bar"><i id="hzBar"></i></div><p style="font-size:13px;color:rgba(255,255,255,.45);margin-top:14px">Las demos usan negocios ficticios para mostrar cada plan. Fotos y video de las demos: Pexels.</p></div></div>
+    <div class="hz-head g" style="padding-block:0 30px"><div class="max"><div class="hz-ctrl" role="group" aria-label="Controles del carrusel"><button class="arr" id="hzPrev" aria-label="Anterior" data-cursor="">←</button><button class="arr" id="hzNext" aria-label="Siguiente">→</button><button class="pp" id="hzPlay" aria-pressed="true">Pausar</button><div class="dots" id="hzDots"></div></div><p style="font-size:13px;color:rgba(255,255,255,.45);margin-top:14px">Las demos usan negocios ficticios para mostrar cada plan. Fotos y video de las demos: Pexels.</p></div></div>
   </section>
 
   <dialog class="vp" id="vp" aria-label="Vista rápida">
@@ -387,9 +400,10 @@ footer{background:var(--char);color:rgba(255,255,255,.6);overflow:hidden}
         </div>
         <aside class="sum" aria-live="polite">
           <span class="pl" id="sumPlan">Básico</span>
-          <div class="tot"><span id="sumTot">$350.000</span> <small>pago único</small></div>
+          <div class="mode" role="group" aria-label="Forma de pago"><button type="button" id="modeOnce" aria-pressed="true">Pago único</button><button type="button" id="modeMonth" aria-pressed="false">Sin inversión inicial</button></div>
+          <div class="tot"><span id="sumTot">$350.000</span> <small id="sumSub">pago único</small></div>
           <ul id="sumList"></ul>
-          <div class="pay">Se paga en dos partes: <b id="sumHalf">$175.000</b> para empezar y <b>lo mismo</b> al recibirla. Mantenimiento opcional desde $50.000 al mes.</div>
+          <div class="pay" id="sumPay"></div>
           <a class="btn sign" id="sumWa" href="#contacto" data-cursor="Pedir">Pedir este plan</a>
         </aside>
       </div>
@@ -551,7 +565,7 @@ footer{background:var(--char);color:rgba(255,255,255,.6);overflow:hidden}
     { id:'mant',    n:'3 meses de mantenimiento', short:'3 meses de mantenimiento', s:'Cambios de precios, fotos y horarios', p:100000 }
   ];
   var PRESETS = { basico:[], pro:['video','fotos','dominio'], premium:['video','fotos','dominio','ingles','reservas','qr','mant'] };
-  var on = {};
+  var on = {}, mode = 'once';
   var opts = $('#opts');
   var baseLi = document.createElement('li');
   baseLi.innerHTML = '<div class="opt base"><span class="box" style="background:var(--ink);color:var(--paper)">✓</span><span><b>Página con carta, WhatsApp, horario y mapa</b><small>Siempre incluido</small></span><span class="pr">' + cop(BASE) + '</span></div>';
@@ -581,17 +595,24 @@ footer{background:var(--char);color:rgba(255,255,255,.6);overflow:hidden}
     $('#sumPlan').textContent = name;
     var list = $('#sumList'); list.innerHTML = '';
     ['Página con carta, WhatsApp, horario y mapa'].concat(FEATS.filter(function(f){ return on[f.id]; }).map(function(f){ return f.n; })).forEach(function(t){ var li = document.createElement('li'); li.textContent = t; list.appendChild(li); });
-    $('#sumHalf').textContent = cop(total/2);
+    var monthly = Math.round(total * 0.17 / 5000) * 5000;
+    $('#sumSub').textContent = mode === 'month' ? 'al mes · $0 de entrada' : 'pago único';
+    $('#sumPay').innerHTML = mode === 'month'
+      ? 'Hoy paga <b>$0</b>. Mensualidad de <b>' + cop(monthly) + '</b> durante mínimo 6 meses: incluye hosting, dominio, cambios y soporte por WhatsApp. Si cancela, la página se retira.'
+      : 'Se paga en dos partes: <b>' + cop(total/2) + '</b> para empezar y <b>lo mismo</b> al recibirla. Mantenimiento opcional desde $50.000 al mes.';
+    $('#modeOnce').setAttribute('aria-pressed', mode === 'once' ? 'true' : 'false'); $('#modeMonth').setAttribute('aria-pressed', mode === 'month' ? 'true' : 'false');
     // contador animado
-    var from = shown; shown = total;
+    var val = mode === 'month' ? monthly : total; var from = shown; shown = val;
     if (cntTween) cntTween.kill();
-    if (reduce || !window.gsap || document.hidden){ $('#sumTot').textContent = cop(total); }
-    else { var o = { v: from }; cntTween = gsap.to(o, { v: total, duration:.55, ease:'power2.out', onUpdate:function(){ $('#sumTot').textContent = cop(o.v); }, onComplete:function(){ $('#sumTot').textContent = cop(total); } }); }
+    if (reduce || !window.gsap || document.hidden){ $('#sumTot').textContent = cop(val); }
+    else { var o = { v: from }; cntTween = gsap.to(o, { v: val, duration:.55, ease:'power2.out', onUpdate:function(){ $('#sumTot').textContent = cop(o.v); }, onComplete:function(){ $('#sumTot').textContent = cop(val); } }); }
     var picks = FEATS.filter(function(f){ return on[f.id]; }).map(function(f){ return f.short; });
-    planText = (name === 'A su medida' ? 'un plan a su medida' : 'el plan ' + name) + ' (' + cop(total) + ')' + (ids.length ? ', con ' + picks.join(', ') : '');
+    planText = (name === 'A su medida' ? 'un plan a su medida' : 'el plan ' + name) + ' (' + cop(total) + ')' + (ids.length ? ', con ' + picks.join(', ') : '') + (mode === 'month' ? ', pagando ' + cop(monthly) + ' al mes, sin inversión inicial y con mínimo 6 meses' : '');
     setWa($('#sumWa'), 'Hola Kevin, quiero una página para mi negocio. Me interesa ' + planText + '.');
     updateMsg();
   }
+  $('#modeOnce').addEventListener('click', function(){ mode = 'once'; renderPlan(); });
+  $('#modeMonth').addEventListener('click', function(){ mode = 'month'; renderPlan(); });
   $$('.presets button').forEach(function(b){ b.addEventListener('click', function(){ on = {}; PRESETS[b.dataset.preset].forEach(function(id){ on[id] = true; }); renderPlan(); }); });
   PRESETS.pro.forEach(function(id){ on[id] = true; });
 
@@ -613,6 +634,44 @@ footer{background:var(--char);color:rgba(255,255,255,.6);overflow:hidden}
   $('#form').addEventListener('submit', function(e){ e.preventDefault(); });
   renderPlan();
 
+  /* ---------- 3 · Carrusel de trabajos que se mueve solo ---------- */
+  (function(){
+    var track = $('#hzTrack'), panels = $$('.pn', track), dotsBox = $('#hzDots'), playBtn = $('#hzPlay');
+    var idx = 0, playing = !reduce, DELAY = 4200, started = 0, raf = 0, hold = false, lastX = 0;
+    var dots = panels.map(function(p, i){ var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ir al trabajo ' + (i+1)); b.innerHTML = '<i></i>'; b.addEventListener('click', function(){ go(i, true); }); dotsBox.appendChild(b); return b; });
+    function goTo(i){ var p = panels[i]; track.scrollTo({ left: p.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: reduce ? 'auto' : 'smooth' }); }
+    function mark(i){ idx = i; dots.forEach(function(d, j){ d.setAttribute('aria-current', j === i ? 'true' : 'false'); d.style.setProperty('--prog', 0); }); started = performance.now(); }
+    function go(i, user){ i = (i + panels.length) % panels.length; mark(i); goTo(i); if (user){ started = performance.now(); } }
+    function tick(now){
+      raf = requestAnimationFrame(tick);
+      if (!playing || hold || document.hidden){ started = now - (dots[idx].style.getPropertyValue('--prog') || 0) * DELAY; return; }
+      var prog = Math.min(1, (now - started) / DELAY);
+      dots[idx].style.setProperty('--prog', prog);
+      if (prog >= 1) go(idx + 1);
+    }
+    function setPlay(on){ playing = on; playBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); playBtn.textContent = on ? 'Pausar' : 'Reanudar'; }
+    $('#hzPrev').addEventListener('click', function(){ go(idx - 1, true); });
+    $('#hzNext').addEventListener('click', function(){ go(idx + 1, true); });
+    playBtn.addEventListener('click', function(){ setPlay(!playing); });
+    // se detiene mientras la persona lo mira o lo toca
+    var sec = $('#trabajos');
+    sec.addEventListener('pointerenter', function(){ hold = true; });
+    sec.addEventListener('pointerleave', function(){ hold = false; });
+    sec.addEventListener('focusin', function(){ hold = true; });
+    sec.addEventListener('focusout', function(){ hold = false; });
+    // arrastrar con el mouse; al dedo ya funciona el deslizar nativo
+    var down = false, sx = 0, sl = 0, moved = 0;
+    track.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse' || e.target.closest('a,button')) return; down = true; sx = e.clientX; sl = track.scrollLeft; moved = 0; track.classList.add('drag'); });
+    addEventListener('pointermove', function(e){ if (!down) return; moved = e.clientX - sx; track.scrollLeft = sl - moved; });
+    addEventListener('pointerup', function(){ if (!down) return; down = false; track.classList.remove('drag'); var best = 0, bd = 1e9; panels.forEach(function(p, i){ var d = Math.abs(p.offsetLeft - track.scrollLeft); if (d < bd){ bd = d; best = i; } }); go(best, true); });
+    // al deslizar con el dedo o la rueda, el punto activo sigue la posición
+    var st; track.addEventListener('scroll', function(){ clearTimeout(st); st = setTimeout(function(){ var best = 0, bd = 1e9; panels.forEach(function(p, i){ var d = Math.abs(p.offsetLeft - track.scrollLeft); if (d < bd){ bd = d; best = i; } }); if (best !== idx) mark(best); }, 120); }, { passive:true });
+    // solo corre cuando la sección está en pantalla
+    if ('IntersectionObserver' in window){ new IntersectionObserver(function(en){ var vis = en[0].isIntersecting; if (vis && !raf){ started = performance.now(); raf = requestAnimationFrame(tick); } if (!vis && raf){ cancelAnimationFrame(raf); raf = 0; } }, { threshold:.25 }).observe(sec); }
+    else { raf = requestAnimationFrame(tick); }
+    if (reduce) setPlay(false);
+    mark(0);
+  })();
   /* ---------- Animaciones por scroll ---------- */
   if (!window.gsap || !window.ScrollTrigger || reduce){
     $$('.why .big .wd').forEach(function(w){ w.style.opacity = 1; });
@@ -648,16 +707,6 @@ footer{background:var(--char);color:rgba(255,255,255,.6);overflow:hidden}
   big.innerHTML = words.map(function(w){ return '<span class="wd">' + w + '</span>'; }).join(' ');
   gsap.to('#big .wd', { opacity:1, ease:'none', stagger:.12, scrollTrigger:{ trigger:big, start:'top 82%', end:'bottom 48%', scrub:true } });
   gsap.from('.ba', { y:60, opacity:.2, scrollTrigger:{ trigger:'.ba', start:'top 92%', end:'top 60%', scrub:true } });
-
-  // trabajos: scroll horizontal fijado en computador
-  var mm = gsap.matchMedia();
-  mm.add('(min-width: 901px)', function(){
-    var track = $('#hzTrack'), dist = function(){ return Math.max(0, track.scrollWidth - innerWidth); };
-    var tween = gsap.to(track, { x:function(){ return -dist(); }, ease:'none', scrollTrigger:{ trigger:'#hzPin', pin:true, scrub:.7, start:'center center', end:function(){ return '+=' + dist(); }, invalidateOnRefresh:true,
-      onUpdate:function(s){ gsap.set('#hzBar', { scaleX:s.progress }); } } });
-    $$('.pn .shot img').forEach(function(img){ gsap.fromTo(img, { x:'-6%' }, { x:'6%', ease:'none', scrollTrigger:{ trigger:img.parentNode, containerAnimation:tween, start:'left right', end:'right left', scrub:true } }); });
-    $$('.pn .ph2').forEach(function(p){ gsap.fromTo(p, { y:40 }, { y:-30, ease:'none', scrollTrigger:{ trigger:p, containerAnimation:tween, start:'left right', end:'right left', scrub:true } }); });
-  });
 
   // planes y proceso
   gsap.from('.opts li', { y:30, opacity:0, stagger:.07, duration:.6, ease:'power2.out', scrollTrigger:{ trigger:'.opts', start:'top 85%' } });
