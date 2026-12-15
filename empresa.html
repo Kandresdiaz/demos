@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kevin Díaz · Páginas web para negocios de Santander</title>
+<meta name="description" content="Páginas web para restaurantes, estudios y negocios de Piedecuesta y el área metropolitana de Bucaramanga. Mire los trabajos, arme su plan y escríbame.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* Landing de empresa. Todo responde al dedo o al cursor: letras que se ensanchan, trabajos que se abren en un teléfono, un deslizador antes/después, un armador de plan, pasos desplegables y un formulario que escribe el mensaje. Papel cálido, tinta, amarillo de aviso; tipografía ancha de letrero. */
+:root{
+  --paper:#f1eee8; --paper-2:#e8e4db;
+  --ink:#1a1714; --muted:#645d54; --rule:#d4cec3;
+  --sign:#f5b700; --char:#121110; --char-2:#1c1a18;
+  --wa:#1a9e4b;
+  --f:"Archivo","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.55;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.g{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.max{max-width:1200px;margin:0 auto}
+.wide{font-stretch:125%;font-weight:850;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+:focus-visible{outline:3px solid var(--sign);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;padding:14px 24px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;will-change:transform}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.sign{background:var(--sign);border-color:var(--sign);color:var(--ink)}
+.btn.light{border-color:rgba(255,255,255,.5);color:#fff}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sign);mix-blend-mode:normal;display:none;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);transition:width .25s,height .25s,margin .25s}
+.cur.on{width:76px;height:76px;margin:-38px 0 0 -38px}
+@media (hover:hover) and (pointer:fine){.cur{display:flex}}
+
+/* barra */
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s}
+.bar.solid{background:rgba(241,238,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.bar.hide{transform:translateY(-110%)}
+.bar .max{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{font-stretch:125%;font-weight:900;font-size:18px;text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+.brand small{display:block;font-stretch:100%;font-weight:500;font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:24px;font-size:15px;font-weight:600}
+.nav a:not(.btn){text-decoration:none;position:relative}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+
+/* 1 · portada */
+.hero{min-height:100svh;display:grid;align-items:center;padding-block:120px 60px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(2.6rem,7.2vw,6.2rem);max-width:12ch}
+.hero h1 .w{display:inline-block;white-space:nowrap;margin-right:.22em}
+.hero h1 .c{display:inline-block;font-weight:700;will-change:font-weight,transform}
+.hero h1 .hl{background:linear-gradient(transparent 64%,var(--sign) 64%)}
+.hero p{max-width:46ch;color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.22rem);margin:22px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hint{font-size:13px;color:var(--muted);margin-top:22px;display:flex;align-items:center;gap:10px}
+.hint i{width:30px;height:1.5px;background:var(--muted);display:block}
+.stage{position:relative;height:min(64vh,560px);perspective:1200px}
+.ph{position:absolute;width:min(46%,210px);aspect-ratio:9/19;border-radius:28px;border:6px solid var(--char);background:var(--char);overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);cursor:pointer;will-change:transform;padding:0}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ph::after{content:"";position:absolute;top:6px;left:50%;width:34%;height:12px;border-radius:99px;background:var(--char);translate:-50% 0}
+.ph:nth-child(1){left:2%;top:12%;z-index:2}
+.ph:nth-child(2){left:30%;top:0;z-index:3}
+.ph:nth-child(3){right:0;top:20%;z-index:1}
+.ph span{position:absolute;left:8px;bottom:8px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--sign);padding:4px 8px;border-radius:99px;z-index:2}
+
+/* franja */
+.strip{background:var(--sign);border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap;padding-block:14px}
+.strip-in{display:inline-flex;gap:44px;font-stretch:125%;font-weight:850;text-transform:uppercase;font-size:clamp(1rem,2.2vw,1.45rem);will-change:transform}
+.strip-in span::after{content:"●";margin-left:44px;font-size:.55em;vertical-align:middle}
+
+/* 2 · por qué */
+.why{padding-block:clamp(4rem,10vw,8rem)}
+.why .big{font-stretch:112%;font-weight:800;font-size:clamp(1.7rem,4.6vw,3.6rem);line-height:1.08;max-width:22ch;margin:0 0 clamp(3rem,7vw,5rem);text-wrap:balance}
+.why .big .wd{opacity:.16}
+.ba-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,70px);align-items:center}
+.ba-wrap h3{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.ba-wrap p{color:var(--muted);max-width:40ch}
+.ba{position:relative;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff;aspect-ratio:4/3.2;user-select:none;touch-action:pan-y}
+.ba-pane{position:absolute;inset:0;padding:clamp(16px,3vw,28px);display:grid;align-content:start;gap:12px;background:#fff}
+.ba-pane h4{margin:0;font-size:1.3rem;font-weight:800;line-height:1.1}
+.ba-pane .meta{font-size:14px;color:#5b554d}
+.ba-pane .st{color:#b97f00;letter-spacing:1px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts span{font-size:13px;font-weight:700;border:1px solid #cfc9be;border-radius:99px;padding:7px 14px;background:#fff}
+.acts span.hot{background:var(--sign);border-color:var(--sign);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(245,183,0,.3)}}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.menu-row{display:flex;justify-content:space-between;font-size:14px;border-top:1px solid #e3ded4;padding-top:8px;font-variant-numeric:tabular-nums}
+.ba-before{background:#ebe8e2;filter:grayscale(1);clip-path:inset(0 var(--r,50%) 0 0);z-index:2}
+.ba-label{position:absolute;bottom:12px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;z-index:4}
+.ba-label.l{left:12px;background:#555;color:#fff}
+.ba-label.r{right:12px;background:var(--sign);color:var(--ink)}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;background:var(--ink);z-index:5;translate:-50% 0;pointer-events:none}
+.ba-handle::after{content:"↔";position:absolute;top:50%;left:50%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:18px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6;margin:0}
+.ba input:focus-visible+.ba-handle::after{outline:3px solid var(--sign);outline-offset:3px}
+
+/* 3 · trabajos */
+.hz{background:var(--char);color:#fff;overflow:hidden}
+.hz-head{padding-block:clamp(3rem,7vw,5rem) 0}
+.hz-head h2{font-size:clamp(2.2rem,6vw,4.6rem);margin:0 0 10px}
+.hz-head p{color:rgba(255,255,255,.6);margin:0;max-width:48ch}
+.hz-pin{min-height:100svh;display:grid;align-items:center}
+.hz-track{display:flex;gap:clamp(20px,3vw,48px);padding-block:36px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));width:max-content}
+.pn{width:min(78vw,980px);flex:none;display:grid;grid-template-columns:1.5fr .6fr;gap:22px;align-items:end;position:relative}
+.pn .shot{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:16/10;background:var(--char-2)}
+.pn .shot img{width:112%;max-width:none;height:100%;object-fit:cover;object-position:top left}
+.pn .side{display:grid;gap:14px;align-content:end}
+.pn .ph2{width:min(100%,138px);aspect-ratio:9/19;border-radius:26px;border:6px solid #000;background:#000;overflow:hidden;justify-self:start;box-shadow:0 24px 50px -20px #000}
+.pn .ph2 img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pn .num{font-stretch:125%;font-weight:900;font-size:clamp(3rem,7vw,5.5rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.35);font-variant-numeric:tabular-nums}
+.pn h3{font-size:clamp(1.5rem,3vw,2.3rem);margin:0}
+.pn p{margin:0;color:rgba(255,255,255,.65);font-size:15px;max-width:34ch}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--sign);color:var(--ink);padding:5px 10px;border-radius:99px;justify-self:start}
+.tag.own{background:#fff}
+.pn .row{display:flex;flex-wrap:wrap;gap:8px}
+.pn .btn{padding:10px 16px;font-size:14px}
+.intro-pn{width:min(60vw,520px);flex:none;display:grid;align-content:center;gap:16px}
+.intro-pn h3{font-size:clamp(1.8rem,3.6vw,2.8rem);margin:0}
+.intro-pn p{color:rgba(255,255,255,.65);margin:0}
+.hz-bar{height:3px;background:rgba(255,255,255,.15);margin-top:8px}
+.hz-bar i{display:block;height:100%;width:100%;background:var(--sign);transform:scaleX(0);transform-origin:left}
+
+dialog.vp{border:0;padding:0;background:transparent;max-width:100vw;max-height:100dvh;overflow:visible}
+dialog.vp::backdrop{background:rgba(10,9,8,.82);backdrop-filter:blur(4px)}
+.vp-in{display:grid;gap:14px;justify-items:center;padding:16px}
+.vp-frame{width:min(390px,92vw);height:min(780px,78dvh);border-radius:38px;border:9px solid #000;background:#000;overflow:hidden;box-shadow:0 40px 80px -20px #000}
+.vp-frame iframe{width:100%;height:100%;border:0;background:#fff}
+.vp-bar{display:flex;gap:10px;align-items:center;color:#fff;font-size:14px;flex-wrap:wrap;justify-content:center}
+.vp-bar b{font-stretch:115%;text-transform:uppercase}
+
+/* 4 · planes */
+.plan-sec{padding-block:clamp(4rem,9vw,7rem)}
+.plan-sec h2{font-size:clamp(2.2rem,6vw,4.6rem);margin:0 0 12px}
+.plan-sec .lead{color:var(--muted);margin:0 0 36px;max-width:52ch}
+.cfg{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,56px);align-items:start}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.presets button{border:1.5px solid var(--ink);background:none;border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.presets button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.opts{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.opts li{border-bottom:1px solid var(--rule)}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 4px;cursor:pointer;width:100%;text-align:left;background:none;border:0}
+.opt .box{width:26px;height:26px;border:1.5px solid var(--ink);border-radius:6px;display:grid;place-items:center;font-weight:900;transition:background .2s}
+.opt[aria-pressed="true"] .box{background:var(--sign)}
+.opt[aria-pressed="true"] .box::after{content:"✓"}
+.opt b{display:block;font-weight:700}
+.opt small{color:var(--muted);font-size:14px}
+.opt .pr{font-weight:800;font-variant-numeric:tabular-nums}
+.opt.base{cursor:default}
+.sum{position:sticky;top:90px;background:var(--char);color:#fff;border-radius:10px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+.sum .pl{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--sign);color:var(--ink);padding:5px 10px;border-radius:99px;justify-self:start}
+.sum .tot{font-stretch:125%;font-weight:900;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;font-variant-numeric:tabular-nums}
+.sum .tot small{font-stretch:100%;font-weight:500;font-size:14px;opacity:.65}
+.sum ul{margin:0;padding-left:18px;color:rgba(255,255,255,.75);font-size:15px;display:grid;gap:4px}
+.sum .pay{font-size:14px;color:rgba(255,255,255,.6);border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+
+/* 5 · proceso */
+.proc{padding-block:clamp(4rem,9vw,7rem);background:var(--paper-2)}
+.proc h2{font-size:clamp(2.2rem,6vw,4.6rem);margin:0 0 36px}
+.proc-grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,50px)}
+.line{position:relative;width:3px;background:var(--rule);border-radius:2px}
+.line i{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--ink);transform:scaleY(0);transform-origin:top;border-radius:2px}
+.stp{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.stp li{border-bottom:1px solid var(--rule)}
+.stp button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:baseline;text-align:left;padding:22px 4px;background:none;border:0;cursor:pointer}
+.stp .n{font-stretch:125%;font-weight:900;font-size:1.4rem;color:var(--muted);font-variant-numeric:tabular-nums;transition:color .3s}
+.stp .t{font-stretch:115%;font-weight:800;font-size:clamp(1.2rem,2.6vw,1.8rem);text-transform:uppercase;line-height:1.05}
+.stp .d{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.stp li.open .n{color:var(--ink)}
+.stp .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.stp li.open .body{grid-template-rows:1fr}
+.stp .body>div{overflow:hidden}
+.stp .body p{margin:0;padding:0 4px 24px 52px;color:var(--muted);max-width:56ch}
+
+/* 6 · preguntas */
+.faq{padding-block:clamp(4rem,9vw,7rem)}
+.faq h2{font-size:clamp(2.2rem,6vw,4.6rem);margin:0 0 30px}
+.faq details{border-top:1.5px solid var(--ink)}
+.faq details:last-child{border-bottom:1.5px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 4px;font-weight:700;font-size:1.1rem;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.6rem;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 4px 22px;color:var(--muted);max-width:60ch}
+
+/* 7 · contacto */
+.contact{background:var(--sign);border-block:2px solid var(--ink);padding-block:clamp(4rem,9vw,7rem)}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:start}
+.ct h2{font-size:clamp(2.4rem,7vw,5.4rem);margin:0 0 18px}
+.ct p{max-width:40ch;margin:0}
+.form{display:grid;gap:18px}
+.fld{display:grid;gap:8px;min-width:0}
+.fld>label,.fld>span{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.fld input[type=text]{font:inherit;font-size:17px;padding:14px 16px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--ink);background:none;border-radius:99px;padding:9px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.preview{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:16px;font-size:15px;white-space:pre-wrap;min-height:5.5rem}
+.ct .btn{justify-self:start}
+
+footer{background:var(--char);color:rgba(255,255,255,.6);overflow:hidden}
+.mq{white-space:nowrap;padding-block:30px 10px;font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(3.5rem,15vw,11rem);line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.3)}
+.mq span{display:inline-block;will-change:transform}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;padding-block:18px calc(env(safe-area-inset-bottom,0px) + 28px)}
+.foot a{text-decoration:none;border-bottom:1px solid currentColor}
+
+@media (max-width:980px){
+  .hero-grid,.ba-wrap,.cfg,.ct{grid-template-columns:1fr}
+  .stage{height:420px;max-width:520px}
+  .sum{position:static}
+  .nav a:not(.btn){display:none}
+}
+@media (max-width:900px){
+  .hz-pin{display:block;min-height:0}
+  .hz-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:30px}
+  .pn{width:84vw;scroll-snap-align:center;grid-template-columns:1fr}
+  .pn .side{grid-template-columns:auto 1fr;align-items:end;gap:14px}
+  .pn .shot img{width:100%}
+  .intro-pn{width:78vw;scroll-snap-align:center}
+  .hz-bar{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="cur" id="cur" aria-hidden="true"></div>
+
+<header class="bar g" id="bar">
+  <div class="max">
+    <a class="brand" href="#top">Kevin Díaz<small>Páginas web · Santander</small></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#trabajos">Trabajos</a>
+      <a href="#planes">Planes</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="btn wa" href="#contacto" data-wa>Escríbame</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1 · portada -->
+  <section class="hero g" id="hero">
+    <div class="max hero-grid">
+      <div>
+        <div class="kicker">Piedecuesta · Floridablanca · Girón · Bucaramanga</div>
+        <h1 class="wide" id="h1" aria-label="Páginas web que hacen que le escriban">Páginas web que hacen que le escriban</h1>
+        <p>Con sus fotos, su carta y un botón para pedir por WhatsApp. Hechas aquí en Santander, listas en una o dos semanas.</p>
+        <div class="cta">
+          <a class="btn dark" href="#trabajos" data-cursor="Ver">Ver los trabajos</a>
+          <a class="btn wa" href="#contacto" data-wa>Escribir por WhatsApp</a>
+        </div>
+        <div class="hint"><i></i><span id="hintTxt">Pase el cursor sobre el título</span></div>
+      </div>
+      <div class="stage" id="stage" aria-label="Tres páginas de ejemplo">
+        <button class="ph" data-open="pro" aria-label="Abrir la demo del asadero Pro"><img src="trabajos/m-pro.webp" alt="" width="520" height="1040"><span>Asadero</span></button>
+        <button class="ph" data-open="tatuador" aria-label="Abrir la demo del estudio de tatuajes"><img src="trabajos/m-tatuador.webp" alt="" width="520" height="1040"><span>Tatuajes</span></button>
+        <button class="ph" data-open="zonagrind" aria-label="Abrir ZonaGrind"><img src="trabajos/m-zonagrind.webp" alt="" width="520" height="1040"><span>ZonaGrind</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true"><div class="strip-in" id="strip">
+    <span>Carta con precios</span><span>Botón de WhatsApp</span><span>Google Maps</span><span>Video al bajar</span><span>Español e inglés</span><span>Reservas</span>
+    <span>Carta con precios</span><span>Botón de WhatsApp</span><span>Google Maps</span><span>Video al bajar</span><span>Español e inglés</span><span>Reservas</span>
+  </div></div>
+
+  <!-- 2 · por qué -->
+  <section class="why g" id="porque">
+    <div class="max">
+      <p class="big" id="big">Sus clientes ya lo buscan en el celular. Una buena página hace que lo encuentren, vean su carta y le escriban en un toque.</p>
+      <div class="ba-wrap">
+        <div>
+          <div class="kicker">Arrastre el control</div>
+          <h3 class="wide">Así lo ve hoy un cliente en Google</h3>
+          <p>A la izquierda, un negocio sin página. A la derecha, el mismo negocio con su página: fotos, carta y un botón para pedir.</p>
+        </div>
+        <div class="ba" id="ba" style="--p:50%;--r:50%">
+          <div class="ba-pane ba-after">
+            <h4>Asadero Tizón <small style="font-weight:500;color:#6c655d">(ejemplo)</small></h4>
+            <div class="meta"><span class="st">★★★★★</span> 4,8 · 383 reseñas · Asadero · Piedecuesta</div>
+            <div class="acts"><span class="hot">Pedir por WhatsApp</span><span>Ver carta</span><span>Cómo llegar</span></div>
+            <div class="photos"><img src="img/pinzas.webp" alt="" width="200" height="200"><img src="img/alitas.webp" alt="" width="200" height="200"><img src="img/parrilla.webp" alt="" width="200" height="200"></div>
+            <div class="menu-row"><span>Pollo entero</span><b>$38.000</b></div>
+          </div>
+          <div class="ba-pane ba-before">
+            <h4>Asadero Tizón <small style="font-weight:500">(ejemplo)</small></h4>
+            <div class="meta"><span class="st">★★★★★</span> 4,8 · 383 reseñas · Asadero · Piedecuesta</div>
+            <div class="acts"><span>Llamar</span><span>Cómo llegar</span></div>
+            <div class="meta" style="margin-top:18px">Sin fotos de los platos.<br>Sin carta ni precios.<br>Sin forma de pedir.</div>
+          </div>
+          <span class="ba-label l">Sin página</span><span class="ba-label r">Con su página</span>
+          <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Comparar sin página y con página">
+          <div class="ba-handle"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · trabajos -->
+  <section class="hz" id="trabajos">
+    <div class="hz-head g"><div class="max"><div class="kicker" style="color:rgba(255,255,255,.55)">Trabajos</div><h2 class="wide">Páginas que puede abrir ahora</h2><p>Toque “Vista rápida” para abrir cada una dentro de un teléfono y bajarla con el dedo.</p></div></div>
+    <div class="hz-pin" id="hzPin">
+      <div class="hz-track" id="hzTrack">
+        <article class="pn" data-key="zonagrind">
+          <div class="shot"><img src="trabajos/zonagrind.webp" alt="Portada de ZonaGrind" loading="lazy"></div>
+          <div class="side">
+            <div class="ph2"><img src="trabajos/m-zonagrind.webp" alt="" loading="lazy"></div>
+            <div class="num">01</div><span class="tag own">Proyecto propio · en línea</span>
+            <h3 class="wide">ZonaGrind</h3><p>Sitio de guías en español y en inglés, con selector de país y precios por moneda.</p>
+            <div class="row"><button class="btn sign" data-open="zonagrind" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="https://zonagrind.kevina0416.workers.dev/es/" target="_blank" rel="noopener">Abrir sitio</a></div>
+          </div>
+        </article>
+        <article class="pn" data-key="tatuador">
+          <div class="shot"><img src="trabajos/tatuador.webp" alt="Portada de la demo del estudio Calco" loading="lazy"></div>
+          <div class="side">
+            <div class="ph2"><img src="trabajos/m-tatuador.webp" alt="" loading="lazy"></div>
+            <div class="num">02</div><span class="tag">Demo · estudio de tatuajes</span>
+            <h3 class="wide">Calco Tatuajes</h3><p>Video que avanza al bajar, galería por estilos y citas por WhatsApp.</p>
+            <div class="row"><button class="btn sign" data-open="tatuador" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="tatuador/" target="_blank" rel="noopener">Abrir página</a></div>
+          </div>
+        </article>
+        <article class="pn" data-key="pro">
+          <div class="shot"><img src="trabajos/asadero-pro.webp" alt="Portada de la demo Pro del asadero" loading="lazy"></div>
+          <div class="side">
+            <div class="ph2"><img src="trabajos/m-pro.webp" alt="" loading="lazy"></div>
+            <div class="num">03</div><span class="tag">Demo · plan Pro</span>
+            <h3 class="wide">Asadero Tizón</h3><p>Video con scroll, carta con fotos que cambian y reseñas.</p>
+            <div class="row"><button class="btn sign" data-open="pro" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="pro.html" target="_blank" rel="noopener">Abrir página</a></div>
+          </div>
+        </article>
+        <article class="pn" data-key="premium">
+          <div class="shot"><img src="trabajos/asadero-premium.webp" alt="Portada de la demo Premium del asadero" loading="lazy"></div>
+          <div class="side">
+            <div class="ph2"><img src="trabajos/m-premium.webp" alt="" loading="lazy"></div>
+            <div class="num">04</div><span class="tag">Demo · plan Premium</span>
+            <h3 class="wide">Tizón Premium</h3><p>Español e inglés, reservas por WhatsApp y carta con QR para las mesas.</p>
+            <div class="row"><button class="btn sign" data-open="premium" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="premium.html" target="_blank" rel="noopener">Abrir página</a></div>
+          </div>
+        </article>
+        <article class="pn" data-key="basico">
+          <div class="shot"><img src="trabajos/asadero-basico.webp" alt="Portada de la demo Básica del asadero" loading="lazy"></div>
+          <div class="side">
+            <div class="ph2"><img src="trabajos/m-basico.webp" alt="" loading="lazy"></div>
+            <div class="num">05</div><span class="tag">Demo · plan Básico</span>
+            <h3 class="wide">Tizón Básico</h3><p>Una página sencilla y rápida: carta, WhatsApp y mapa.</p>
+            <div class="row"><button class="btn sign" data-open="basico" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="basico.html" target="_blank" rel="noopener">Abrir página</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="hz-head g" style="padding-block:0 30px"><div class="max"><div class="hz-bar"><i id="hzBar"></i></div><p style="font-size:13px;color:rgba(255,255,255,.45);margin-top:14px">Las demos usan negocios ficticios para mostrar cada plan. Fotos y video de las demos: Pexels.</p></div></div>
+  </section>
+
+  <dialog class="vp" id="vp" aria-label="Vista rápida">
+    <div class="vp-in">
+      <div class="vp-frame"><iframe id="vpFrame" title="Vista rápida de la página" loading="lazy"></iframe></div>
+      <div class="vp-bar"><b id="vpName"></b><a class="btn light" id="vpOpen" href="#" target="_blank" rel="noopener" style="padding:9px 16px;font-size:14px">Abrir en pestaña</a><button class="btn sign" id="vpClose" style="padding:9px 16px;font-size:14px">Cerrar</button></div>
+    </div>
+  </dialog>
+
+  <!-- 4 · planes -->
+  <section class="plan-sec g" id="planes">
+    <div class="max">
+      <div class="kicker">Planes</div>
+      <h2 class="wide">Arme su página</h2>
+      <p class="lead">Escoja un plan o prenda y apague lo que necesite. El precio se calcula solo.</p>
+      <div class="cfg">
+        <div>
+          <div class="presets" role="group" aria-label="Planes listos">
+            <button type="button" data-preset="basico">Básico</button>
+            <button type="button" data-preset="pro">Pro</button>
+            <button type="button" data-preset="premium">Premium</button>
+          </div>
+          <ul class="opts" id="opts"></ul>
+        </div>
+        <aside class="sum" aria-live="polite">
+          <span class="pl" id="sumPlan">Básico</span>
+          <div class="tot"><span id="sumTot">$350.000</span> <small>pago único</small></div>
+          <ul id="sumList"></ul>
+          <div class="pay">Se paga en dos partes: <b id="sumHalf">$175.000</b> para empezar y <b>lo mismo</b> al recibirla. Mantenimiento opcional desde $50.000 al mes.</div>
+          <a class="btn sign" id="sumWa" href="#contacto" data-cursor="Pedir">Pedir este plan</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · proceso -->
+  <section class="proc g" id="proceso">
+    <div class="max">
+      <div class="kicker">Proceso</div>
+      <h2 class="wide">Cuatro pasos, todo por escrito</h2>
+      <div class="proc-grid">
+        <div class="line" aria-hidden="true"><i id="lineFill"></i></div>
+        <ol class="stp" id="stp">
+          <li class="open"><button aria-expanded="true"><span class="n">1</span><span class="t">Me cuenta</span><span class="d">Día 0</span></button><div class="body"><div><p>Una conversación de 10 minutos por WhatsApp o en persona: qué vende, cómo quiere que se vea y qué quiere que haga la gente al entrar.</p></div></div></li>
+          <li><button aria-expanded="false"><span class="n">2</span><span class="t">Contrato y anticipo</span><span class="d">Día 1</span></button><div class="body"><div><p>Firmamos un contrato sencillo con todo por escrito. Paga el 50 % y le pido las fotos, la carta y el logo si tiene.</p></div></div></li>
+          <li><button aria-expanded="false"><span class="n">3</span><span class="t">Primera versión</span><span class="d">5–10 días hábiles</span></button><div class="body"><div><p>Ve su página en un enlace de prueba y me dice qué cambiar. Incluye 2 rondas de cambios.</p></div></div></li>
+          <li><button aria-expanded="false"><span class="n">4</span><span class="t">Publicada</span><span class="d">Día final</span></button><div class="body"><div><p>Paga el otro 50 %, conecto su dominio y su ficha de Google Maps, y le entrego todos los accesos. El dominio queda a su nombre.</p></div></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · preguntas -->
+  <section class="faq g" id="preguntas">
+    <div class="max">
+      <div class="kicker">Preguntas</div>
+      <h2 class="wide">Lo que más me preguntan</h2>
+      <div>
+        <details><summary>¿De quién es el dominio?</summary><p>Del cliente. Lo registro a su nombre, así que si algún día dejamos de trabajar juntos se lleva su dominio y su página.</p></details>
+        <details><summary>¿Necesito fotos profesionales?</summary><p>No. Con fotos tomadas con el celular alcanza: yo las mejoro. Para el video, 8 segundos del asador o del local, acercándose despacio.</p></details>
+        <details><summary>¿Qué pasa si cambio precios o la carta?</summary><p>Me escribe por WhatsApp y lo cambio. Con el mantenimiento mensual los cambios van incluidos y quedan en 48 horas.</p></details>
+        <details><summary>¿Se ve bien en el celular?</summary><p>Sí, se diseña primero para el celular, que es donde la mayoría de sus clientes la va a abrir.</p></details>
+        <details><summary>¿Me garantiza más ventas?</summary><p>No prometo un número de ventas. Sí le garantizo que la página funcione, que se vea bien y que el botón de pedidos lleve directo a su WhatsApp.</p></details>
+        <details><summary>¿Cómo se paga?</summary><p>En dos partes: 50 % al firmar el contrato y 50 % al recibir la página terminada. Por Nequi, Daviplata o transferencia.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · contacto -->
+  <section class="contact g" id="contacto">
+    <div class="max ct">
+      <div>
+        <h2 class="wide">Cuénteme de su negocio</h2>
+        <p>Llene esto y se abre su WhatsApp con el mensaje ya escrito. Le respondo y le muestro cómo se vería su página.</p>
+      </div>
+      <form class="form" id="form" novalidate>
+        <div class="fld"><label for="f-name">Nombre del negocio</label><input id="f-name" type="text" autocomplete="organization" placeholder="Por ejemplo: Asadero La Brasa"></div>
+        <div class="fld"><span id="f-type-l">Qué tipo de negocio es</span>
+          <div class="chips" id="f-type" role="group" aria-labelledby="f-type-l">
+            <button type="button" aria-pressed="true">Restaurante o asadero</button><button type="button" aria-pressed="false">Estudio de tatuajes</button><button type="button" aria-pressed="false">Barbería o belleza</button><button type="button" aria-pressed="false">Hotel o glamping</button><button type="button" aria-pressed="false">Otro</button>
+          </div></div>
+        <div class="fld"><span>Su mensaje</span><div class="preview" id="preview"></div></div>
+        <a class="btn dark" id="send" href="#contacto" target="_blank" rel="noopener" data-cursor="Enviar">Abrir WhatsApp con este mensaje</a>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="mq" aria-hidden="true"><span id="mq">Páginas web · Páginas web · Páginas web · Páginas web · </span></div>
+  <div class="g"><div class="max foot"><span>© 2026 Kevin Díaz · Santander, Colombia</span><a href="#top">Volver arriba ↑</a></div></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  /* Número de WhatsApp: 57 + 10 dígitos, sin espacios. Vacío = los botones llevan al formulario. */
+  var WHATSAPP = '';
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var hasWa = /^57\d{10}$/.test(WHATSAPP);
+  var cop = function(n){ return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  function waUrl(text){ return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text); }
+  function setWa(a, text){ if (hasWa){ a.href = waUrl(text); a.target = '_blank'; a.rel = 'noopener'; } else { a.href = '#contacto'; a.removeAttribute('target'); } }
+
+  /* ---------- Botones de WhatsApp generales ---------- */
+  $$('[data-wa]').forEach(function(a){ setWa(a, 'Hola Kevin, vi su página y quiero una para mi negocio.'); });
+
+  /* ---------- 1 · Portada: letras que se ensanchan ---------- */
+  var h1 = $('#h1'), txt = h1.textContent, chars = [];
+  h1.textContent = '';
+  txt.split(' ').forEach(function(word){
+    var w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden','true');
+    if (/^(escriban|le)$/i.test(word)) w.classList.add('hl');
+    word.split('').forEach(function(ch){ var c = document.createElement('span'); c.className = 'c'; c.textContent = ch; w.appendChild(c); chars.push(c); });
+    h1.appendChild(w);
+  });
+  var hero = $('#hero'), rects = [], mx = -999, my = -999, active = false, raf = 0;
+  function measure(){ rects = chars.map(function(c){ var r = c.getBoundingClientRect(); return { x: r.left + r.width/2, y: r.top + r.height/2 }; }); }
+  function paint(){
+    raf = 0;
+    chars.forEach(function(c, i){
+      var r = rects[i]; if (!r) return;
+      var d = Math.hypot(mx - r.x, my - r.y), t = Math.max(0, 1 - d/200);
+      c.style.fontWeight = Math.round(640 + t*260);
+      c.style.transform = 'translateY(' + (-t*7).toFixed(1) + 'px)';
+    });
+  }
+  if (fine && !reduce){
+    $('#hintTxt').textContent = 'Pase el cursor sobre el título';
+    hero.addEventListener('pointermove', function(e){ mx = e.clientX; my = e.clientY; if (!active){ measure(); active = true; } if (!raf) raf = requestAnimationFrame(paint); });
+    hero.addEventListener('pointerleave', function(){ mx = my = -999; if (!raf) raf = requestAnimationFrame(paint); });
+    addEventListener('scroll', function(){ active = false; }, { passive:true });
+    addEventListener('resize', function(){ active = false; });
+  } else {
+    $('#hintTxt').textContent = 'Toque los teléfonos para abrirlos';
+    if (!reduce){ var tt = 0; (function wave(){ tt += .03; chars.forEach(function(c, i){ c.style.fontWeight = Math.round(760 + 130*Math.sin(tt*2 + i*.45)); }); requestAnimationFrame(wave); })(); }
+  }
+
+  /* ---------- Cursor propio ---------- */
+  var cur = $('#cur');
+  if (fine){
+    var cx = 0, cy = 0, tx = 0, ty = 0;
+    addEventListener('pointermove', function(e){ tx = e.clientX; ty = e.clientY; });
+    (function loop(){ cx += (tx - cx)*.22; cy += (ty - cy)*.22; cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; requestAnimationFrame(loop); })();
+    document.addEventListener('pointerover', function(e){ var t = e.target.closest && e.target.closest('[data-cursor]'); if (t){ cur.classList.add('on'); cur.textContent = t.getAttribute('data-cursor'); } else { cur.classList.remove('on'); cur.textContent = ''; } });
+  }
+
+  /* ---------- 2 · Antes / después ---------- */
+  var ba = $('#ba'), rng = $('#baRange');
+  function setBa(v){ ba.style.setProperty('--p', v + '%'); ba.style.setProperty('--r', (100 - v) + '%'); }
+  rng.addEventListener('input', function(){ setBa(rng.value); });
+  setBa(rng.value);
+
+  /* ---------- 3 · Vista rápida en teléfono ---------- */
+  var SITES = {
+    zonagrind: { n:'ZonaGrind', u:'https://zonagrind.kevina0416.workers.dev/es/' },
+    tatuador:  { n:'Calco Tatuajes', u:'tatuador/' },
+    pro:       { n:'Asadero Tizón · Pro', u:'pro.html' },
+    premium:   { n:'Tizón Premium', u:'premium.html' },
+    basico:    { n:'Tizón Básico', u:'basico.html' }
+  };
+  var vp = $('#vp'), vf = $('#vpFrame');
+  function openSite(key){
+    var s = SITES[key]; if (!s) return;
+    $('#vpName').textContent = s.n; $('#vpOpen').href = s.u; vf.src = s.u;
+    if (vp.showModal) vp.showModal(); else vp.setAttribute('open','');
+  }
+  function closeSite(){ if (vp.close) vp.close(); else vp.removeAttribute('open'); vf.src = 'about:blank'; }
+  $$('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ openSite(b.getAttribute('data-open')); }); });
+  $('#vpClose').addEventListener('click', closeSite);
+  vp.addEventListener('click', function(e){ if (e.target === vp) closeSite(); });
+  vp.addEventListener('close', function(){ vf.src = 'about:blank'; });
+
+  /* ---------- 4 · Armador de plan ---------- */
+  var BASE = 350000;
+  var FEATS = [
+    { id:'video',   n:'Video que avanza al bajar la página', short:'video con scroll', s:'El efecto de las demos Pro y Premium', p:150000 },
+    { id:'fotos',   n:'Fotos mejoradas y reseñas de Google', short:'fotos mejoradas y reseñas', s:'Retoque de sus fotos y sus reseñas en la página', p:100000 },
+    { id:'dominio', n:'Dominio .com por 1 año y Google Maps', short:'dominio y Google Maps', s:'Su dirección web y la ficha conectada', p:50000 },
+    { id:'ingles',  n:'Versión en inglés', short:'versión en inglés', s:'Botón ES/EN para turistas', p:150000 },
+    { id:'reservas',n:'Reservas por WhatsApp', short:'reservas por WhatsApp', s:'Formulario que le llega armado al chat', p:120000 },
+    { id:'qr',      n:'Carta con QR para las mesas', short:'carta con QR', s:'Tarjeta lista para imprimir', p:80000 },
+    { id:'mant',    n:'3 meses de mantenimiento', short:'3 meses de mantenimiento', s:'Cambios de precios, fotos y horarios', p:100000 }
+  ];
+  var PRESETS = { basico:[], pro:['video','fotos','dominio'], premium:['video','fotos','dominio','ingles','reservas','qr','mant'] };
+  var on = {};
+  var opts = $('#opts');
+  var baseLi = document.createElement('li');
+  baseLi.innerHTML = '<div class="opt base"><span class="box" style="background:var(--ink);color:var(--paper)">✓</span><span><b>Página con carta, WhatsApp, horario y mapa</b><small>Siempre incluido</small></span><span class="pr">' + cop(BASE) + '</span></div>';
+  opts.appendChild(baseLi);
+  FEATS.forEach(function(f){
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-pressed','false'); b.dataset.id = f.id;
+    b.innerHTML = '<span class="box"></span><span><b></b><small></small></span><span class="pr"></span>';
+    b.querySelector('b').textContent = f.n; b.querySelector('small').textContent = f.s; b.querySelector('.pr').textContent = '+' + cop(f.p);
+    b.addEventListener('click', function(){ on[f.id] = !on[f.id]; renderPlan(); });
+    li.appendChild(b); opts.appendChild(li);
+  });
+  var shown = BASE, planText = '', cntTween = null;
+  function planName(ids){
+    var key = ids.slice().sort().join(',');
+    if (!ids.length) return 'Básico';
+    if (key === PRESETS.pro.slice().sort().join(',')) return 'Pro';
+    if (key === PRESETS.premium.slice().sort().join(',')) return 'Premium';
+    return 'A su medida';
+  }
+  function renderPlan(){
+    var ids = FEATS.filter(function(f){ return on[f.id]; }).map(function(f){ return f.id; });
+    var total = BASE + FEATS.reduce(function(a, f){ return a + (on[f.id] ? f.p : 0); }, 0);
+    var name = planName(ids);
+    $$('.opt[data-id]').forEach(function(b){ b.setAttribute('aria-pressed', on[b.dataset.id] ? 'true' : 'false'); });
+    $$('.presets button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.preset === name.toLowerCase() ? 'true' : 'false'); });
+    $('#sumPlan').textContent = name;
+    var list = $('#sumList'); list.innerHTML = '';
+    ['Página con carta, WhatsApp, horario y mapa'].concat(FEATS.filter(function(f){ return on[f.id]; }).map(function(f){ return f.n; })).forEach(function(t){ var li = document.createElement('li'); li.textContent = t; list.appendChild(li); });
+    $('#sumHalf').textContent = cop(total/2);
+    // contador animado
+    var from = shown; shown = total;
+    if (cntTween) cntTween.kill();
+    if (reduce || !window.gsap || document.hidden){ $('#sumTot').textContent = cop(total); }
+    else { var o = { v: from }; cntTween = gsap.to(o, { v: total, duration:.55, ease:'power2.out', onUpdate:function(){ $('#sumTot').textContent = cop(o.v); }, onComplete:function(){ $('#sumTot').textContent = cop(total); } }); }
+    var picks = FEATS.filter(function(f){ return on[f.id]; }).map(function(f){ return f.short; });
+    planText = (name === 'A su medida' ? 'un plan a su medida' : 'el plan ' + name) + ' (' + cop(total) + ')' + (ids.length ? ', con ' + picks.join(', ') : '');
+    setWa($('#sumWa'), 'Hola Kevin, quiero una página para mi negocio. Me interesa ' + planText + '.');
+    updateMsg();
+  }
+  $$('.presets button').forEach(function(b){ b.addEventListener('click', function(){ on = {}; PRESETS[b.dataset.preset].forEach(function(id){ on[id] = true; }); renderPlan(); }); });
+  PRESETS.pro.forEach(function(id){ on[id] = true; });
+
+  /* ---------- 5 · Proceso desplegable ---------- */
+  var steps = $$('#stp li');
+  function openStep(i){ steps.forEach(function(li, j){ var o = i === j; li.classList.toggle('open', o); li.querySelector('button').setAttribute('aria-expanded', o ? 'true' : 'false'); }); }
+  steps.forEach(function(li, i){ li.querySelector('button').addEventListener('click', function(){ openStep(li.classList.contains('open') ? -1 : i); }); });
+
+  /* ---------- 7 · Contacto ---------- */
+  var type = 'Restaurante o asadero';
+  $$('#f-type button').forEach(function(b){ b.addEventListener('click', function(){ $$('#f-type button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); type = b.textContent; updateMsg(); }); });
+  $('#f-name').addEventListener('input', updateMsg);
+  function updateMsg(){
+    var n = $('#f-name').value.trim();
+    var m = 'Hola Kevin, tengo ' + (n ? 'un negocio que se llama ' + n : 'un negocio') + ' (' + type.toLowerCase() + ') y quiero una página web. ' + (planText ? 'Me interesa ' + planText + '. ' : '') + '¿Me muestra cómo se vería?';
+    $('#preview').textContent = m;
+    var a = $('#send'); if (hasWa){ a.href = waUrl(m); a.target = '_blank'; } else { a.href = '#contacto'; a.removeAttribute('target'); a.textContent = 'Agregue su WhatsApp en la página para activar este botón'; }
+  }
+  $('#form').addEventListener('submit', function(e){ e.preventDefault(); });
+  renderPlan();
+
+  /* ---------- Animaciones por scroll ---------- */
+  if (!window.gsap || !window.ScrollTrigger || reduce){
+    $$('.why .big .wd').forEach(function(w){ w.style.opacity = 1; });
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  var lenis = new Lenis({ lerp:.09 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(function(t){ lenis.raf(t*1000); }); gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){ var id = a.getAttribute('href'); if (id.length > 1 && $(id)){ e.preventDefault(); lenis.scrollTo(id, { offset:-10 }); } }); });
+
+  // barra: se esconde al bajar y vuelve al subir
+  var bar = $('#bar'), last = 0;
+  addEventListener('scroll', function(){ var y = scrollY; bar.classList.toggle('solid', y > 40); bar.classList.toggle('hide', y > last && y > 400); last = y; }, { passive:true });
+
+  // entrada de la portada
+  gsap.from(chars, { yPercent:70, opacity:0, duration:.9, ease:'power3.out', stagger:.025, delay:.1 });
+  gsap.from('.hero p, .cta, .hint', { y:24, opacity:0, duration:.8, ease:'power3.out', stagger:.12, delay:.5 });
+  gsap.from('.ph', { y:80, rotate:function(i){ return [-8, 4, 9][i]; }, opacity:0, duration:1.1, ease:'power3.out', stagger:.15, delay:.3 });
+  // teléfonos siguen el cursor
+  var phs = $$('.ph');
+  if (fine){
+    var q = phs.map(function(p, i){ return { x: gsap.quickTo(p, 'x', { duration:.7, ease:'power3' }), y: gsap.quickTo(p, 'y', { duration:.7, ease:'power3' }), k:[18, -26, 34][i] }; });
+    hero.addEventListener('pointermove', function(e){ var nx = e.clientX/innerWidth - .5, ny = e.clientY/innerHeight - .5; q.forEach(function(o){ o.x(nx*o.k); o.y(ny*o.k); }); });
+  }
+  gsap.to(phs, { yPercent:function(i){ return [-8, -16, -4][i]; }, ease:'none', scrollTrigger:{ trigger:hero, start:'top top', end:'bottom top', scrub:true } });
+
+  // franja con velocidad
+  gsap.to('#strip', { xPercent:-50, ease:'none', scrollTrigger:{ trigger:'.strip', start:'top bottom', end:'bottom top', scrub:true } });
+
+  // frase que se ilumina palabra por palabra
+  var big = $('#big'), words = big.textContent.split(' ');
+  big.innerHTML = words.map(function(w){ return '<span class="wd">' + w + '</span>'; }).join(' ');
+  gsap.to('#big .wd', { opacity:1, ease:'none', stagger:.12, scrollTrigger:{ trigger:big, start:'top 82%', end:'bottom 48%', scrub:true } });
+  gsap.from('.ba', { y:60, opacity:.2, scrollTrigger:{ trigger:'.ba', start:'top 92%', end:'top 60%', scrub:true } });
+
+  // trabajos: scroll horizontal fijado en computador
+  var mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', function(){
+    var track = $('#hzTrack'), dist = function(){ return Math.max(0, track.scrollWidth - innerWidth); };
+    var tween = gsap.to(track, { x:function(){ return -dist(); }, ease:'none', scrollTrigger:{ trigger:'#hzPin', pin:true, scrub:.7, start:'center center', end:function(){ return '+=' + dist(); }, invalidateOnRefresh:true,
+      onUpdate:function(s){ gsap.set('#hzBar', { scaleX:s.progress }); } } });
+    $$('.pn .shot img').forEach(function(img){ gsap.fromTo(img, { x:'-6%' }, { x:'6%', ease:'none', scrollTrigger:{ trigger:img.parentNode, containerAnimation:tween, start:'left right', end:'right left', scrub:true } }); });
+    $$('.pn .ph2').forEach(function(p){ gsap.fromTo(p, { y:40 }, { y:-30, ease:'none', scrollTrigger:{ trigger:p, containerAnimation:tween, start:'left right', end:'right left', scrub:true } }); });
+  });
+
+  // planes y proceso
+  gsap.from('.opts li', { y:30, opacity:0, stagger:.07, duration:.6, ease:'power2.out', scrollTrigger:{ trigger:'.opts', start:'top 85%' } });
+  gsap.from('.sum', { y:50, opacity:0, duration:.8, ease:'power3.out', scrollTrigger:{ trigger:'.sum', start:'top 90%' } });
+  gsap.to('#lineFill', { scaleY:1, ease:'none', scrollTrigger:{ trigger:'#stp', start:'top 70%', end:'bottom 60%', scrub:true } });
+  steps.forEach(function(li, i){ ScrollTrigger.create({ trigger:li, start:'top 55%', onEnter:function(){ if (!li.dataset.touched) openStep(i); } }); li.querySelector('button').addEventListener('click', function(){ li.dataset.touched = '1'; }); });
+  gsap.utils.toArray('.plan-sec h2, .proc h2, .faq h2, .hz-head h2, .ct h2').forEach(function(h){ gsap.from(h, { x:-40, opacity:.3, ease:'none', scrollTrigger:{ trigger:h, start:'top 95%', end:'top 62%', scrub:true } }); });
+  gsap.utils.toArray('.faq details').forEach(function(d){ gsap.from(d, { y:24, opacity:0, duration:.6, ease:'power2.out', scrollTrigger:{ trigger:d, start:'top 92%' } }); });
+
+  // letrero de pie
+  gsap.to('#mq', { xPercent:-35, ease:'none', scrollTrigger:{ trigger:'footer', start:'top bottom', end:'bottom bottom', scrub:true } });
+
+  // botones magnéticos
+  if (fine){
+    $$('.btn.wa, .btn.dark, #send').forEach(function(b){
+      var qx = gsap.quickTo(b, 'x', { duration:.4, ease:'power3' }), qy = gsap.quickTo(b, 'y', { duration:.4, ease:'power3' });
+      b.addEventListener('pointermove', function(e){ var r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width/2)*.25); qy((e.clientY - r.top - r.height/2)*.35); });
+      b.addEventListener('pointerleave', function(){ qx(0); qy(0); });
+    });
+  }
+})();
+</script>
+</body>
+</html>
