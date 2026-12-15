@@ -58,7 +58,7 @@ button{font:inherit;color:inherit}
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,4vw,60px);align-items:center}
 .hero h1{font-size:clamp(2.6rem,7.2vw,6.2rem);max-width:12ch}
 .hero h1 .w{display:inline-block;white-space:nowrap;margin-right:.22em}
-.hero h1 .c{display:inline-block;font-weight:700;will-change:font-weight,transform}
+.hero h1 .c{display:inline-block;font-weight:800;will-change:transform}
 .hero h1 .hl{background:linear-gradient(transparent 64%,var(--sign) 64%)}
 .hero p{max-width:46ch;color:var(--muted);font-size:clamp(1.05rem,1.8vw,1.22rem);margin:22px 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -112,22 +112,40 @@ button{font:inherit;color:inherit}
 .hz-head h2{font-size:clamp(2.2rem,6vw,4.6rem);margin:0 0 10px}
 .hz-head p{color:rgba(255,255,255,.6);margin:0;max-width:48ch}
 .hz-pin{position:relative}
-.hz-track{display:flex;gap:clamp(20px,3vw,48px);padding-block:36px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.hz-track{--pad:max(16px,calc((100vw - 1200px) / 2));display:flex;gap:clamp(18px,3vw,40px);padding-block:32px 28px;padding-left:var(--pad);padding-right:var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
 .hz-track::-webkit-scrollbar{display:none}
 .hz-track.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
-.pn{width:min(76vw,940px);flex:none;scroll-snap-align:start;display:grid;grid-template-columns:1.5fr .6fr;gap:22px;align-items:end;position:relative}
-.pn .shot{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:16/10;background:var(--char-2)}
-.pn .shot img{width:112%;max-width:none;height:100%;object-fit:cover;object-position:top left}
-.pn .side{display:grid;gap:14px;align-content:end}
-.pn .ph2{width:min(100%,138px);aspect-ratio:9/19;border-radius:26px;border:6px solid #000;background:#000;overflow:hidden;justify-self:start;box-shadow:0 24px 50px -20px #000}
+.pn{width:min(82vw,760px);flex:none;scroll-snap-align:start;display:grid;gap:20px;align-content:start}
+.pn .pstage{position:relative;padding-bottom:7%}
+.pn .shot{border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--char-2);box-shadow:0 30px 60px -30px #000}
+.pn .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pn:hover .shot img{transform:scale(1.03)}
+.pn .ph2{position:absolute;right:4%;bottom:0;width:22%;aspect-ratio:9/19;border-radius:22px;border:5px solid #000;background:#000;overflow:hidden;box-shadow:0 24px 50px -16px #000;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pn:hover .ph2{transform:translateY(-10px) rotate(-2deg)}
 .pn .ph2 img{width:100%;height:100%;object-fit:cover;object-position:top}
-.pn .num{font-stretch:125%;font-weight:900;font-size:clamp(3rem,7vw,5.5rem);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.35);font-variant-numeric:tabular-nums}
-.pn h3{font-size:clamp(1.5rem,3vw,2.3rem);margin:0}
-.pn p{margin:0;color:rgba(255,255,255,.65);font-size:15px;max-width:34ch}
+.pn .meta{display:grid;grid-template-columns:1fr auto;gap:14px 24px;align-items:end}
+.pn .txt{display:grid;gap:10px;min-width:0}
+.pn .top{display:flex;align-items:center;gap:12px}
+.pn .num{font-stretch:125%;font-weight:900;font-size:1rem;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
+.pn h3{font-size:clamp(1.6rem,3vw,2.3rem);margin:0}
+.pn p{margin:0;color:rgba(255,255,255,.68);font-size:16px;max-width:44ch}
 .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--sign);color:var(--ink);padding:5px 10px;border-radius:99px;justify-self:start}
 .tag.own{background:#fff}
-.pn .row{display:flex;flex-wrap:wrap;gap:8px}
-.pn .btn{padding:10px 16px;font-size:14px}
+.pn .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.pn .btn{padding:11px 18px;font-size:14px}
+.hz-track{align-items:flex-start}
+.inc{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.inc li{font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:4px 10px;color:rgba(255,255,255,.8);white-space:nowrap}
+.inc li.gs{border-color:var(--sign);color:var(--sign)}
+.pn .num{white-space:nowrap}
+.pn .top{flex-wrap:wrap}
+@media (min-width:1000px){
+  .pn{width:min(88vw,1040px);grid-template-columns:1.3fr 1fr;gap:36px;align-items:center}
+  .pn .pstage{padding-bottom:0}
+  .pn .meta{grid-template-columns:1fr;gap:20px;align-content:center}
+  .pn .row{justify-content:flex-start}
+  .pn .ph2{right:4%;bottom:6%;width:23%}
+}
 .intro-pn{width:min(60vw,520px);flex:none;display:grid;align-content:center;gap:16px}
 .intro-pn h3{font-size:clamp(1.8rem,3.6vw,2.8rem);margin:0}
 .intro-pn p{color:rgba(255,255,255,.65);margin:0}
@@ -237,9 +255,10 @@ footer{background:var(--char);color:rgba(255,255,255,.6);overflow:hidden}
 }
 @media (max-width:900px){
 
-  .pn{width:84vw;grid-template-columns:1fr}
-  .pn .side{grid-template-columns:auto 1fr;align-items:end;gap:14px}
-  .pn .shot img{width:100%}
+  .pn{width:86vw}
+  .pn .meta{grid-template-columns:1fr}
+  .pn .row{justify-content:flex-start}
+  .pn .ph2{width:26%;border-width:4px;border-radius:18px}
   .intro-pn{width:78vw}
   .hz-bar{display:none}
 }
@@ -327,49 +346,24 @@ footer{background:var(--char);color:rgba(255,255,255,.6);overflow:hidden}
     <div class="hz-pin" id="hzPin">
       <div class="hz-track" id="hzTrack">
         <article class="pn" data-key="zonagrind">
-          <div class="shot"><img src="trabajos/zonagrind.webp" alt="Portada de ZonaGrind" loading="lazy"></div>
-          <div class="side">
-            <div class="ph2"><img src="trabajos/m-zonagrind.webp" alt="" loading="lazy"></div>
-            <div class="num">01</div><span class="tag own">Proyecto propio · en línea</span>
-            <h3 class="wide">ZonaGrind</h3><p>Sitio de guías en español y en inglés, con selector de país y precios por moneda.</p><ul class="inc"><li>Español e inglés</li><li>Selector de país y moneda</li><li>Guías con enlaces de compra</li></ul>
-            <div class="row"><button class="btn sign" data-open="zonagrind" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="https://zonagrind.kevina0416.workers.dev/es/" target="_blank" rel="noopener">Abrir sitio</a></div>
-          </div>
+          <div class="pstage"><div class="shot"><img src="trabajos/zonagrind.webp" alt="Portada de ZonaGrind" loading="lazy"></div><div class="ph2"><img src="trabajos/m-zonagrind.webp" alt="" loading="lazy"></div></div>
+          <div class="meta"><div class="txt"><div class="top"><span class="num">01 / 05</span><span class="tag own">Proyecto propio · en línea</span></div><h3 class="wide">ZonaGrind</h3><p>Sitio de guías en español y en inglés, con selector de país y precios por moneda.</p><ul class="inc"><li>Español e inglés</li><li>Selector de país y moneda</li><li>Guías con enlaces de compra</li></ul></div><div class="row"><button class="btn sign" data-open="zonagrind" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="https://zonagrind.kevina0416.workers.dev/es/" target="_blank" rel="noopener">Abrir sitio</a></div></div>
         </article>
         <article class="pn" data-key="tatuador">
-          <div class="shot"><img src="trabajos/tatuador.webp" alt="Portada de la demo del estudio Calco" loading="lazy"></div>
-          <div class="side">
-            <div class="ph2"><img src="trabajos/m-tatuador.webp" alt="" loading="lazy"></div>
-            <div class="num">02</div><span class="tag">Demo · estudio de tatuajes</span>
-            <h3 class="wide">Calco Tatuajes</h3><p>Video que avanza al bajar, galería por estilos y citas por WhatsApp.</p><ul class="inc"><li>Video que avanza al bajar</li><li>Galería con filtro por estilos</li><li>Cita por WhatsApp</li><li class="gs">GSAP</li></ul>
-            <div class="row"><button class="btn sign" data-open="tatuador" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="tatuador/" target="_blank" rel="noopener">Abrir página</a></div>
-          </div>
+          <div class="pstage"><div class="shot"><img src="trabajos/tatuador.webp" alt="Portada de la demo del estudio Calco" loading="lazy"></div><div class="ph2"><img src="trabajos/m-tatuador.webp" alt="" loading="lazy"></div></div>
+          <div class="meta"><div class="txt"><div class="top"><span class="num">02 / 05</span><span class="tag">Demo · estudio de tatuajes</span></div><h3 class="wide">Calco Tatuajes</h3><p>Video que avanza al bajar, galería por estilos y citas por WhatsApp.</p><ul class="inc"><li>Video que avanza al bajar</li><li>Galería con filtro por estilos</li><li>Cita por WhatsApp</li><li class="gs">GSAP</li></ul></div><div class="row"><button class="btn sign" data-open="tatuador" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="tatuador/" target="_blank" rel="noopener">Abrir página</a></div></div>
         </article>
         <article class="pn" data-key="pro">
-          <div class="shot"><img src="trabajos/asadero-pro.webp" alt="Portada de la demo Pro del asadero" loading="lazy"></div>
-          <div class="side">
-            <div class="ph2"><img src="trabajos/m-pro.webp" alt="" loading="lazy"></div>
-            <div class="num">03</div><span class="tag">Demo · plan Pro</span>
-            <h3 class="wide">Asadero Tizón</h3><p>Video con scroll, carta con fotos que cambian y reseñas.</p><ul class="inc"><li>Video que avanza al bajar</li><li>Carta con fotos que cambian</li><li>Reseñas de Google</li><li class="gs">GSAP</li></ul>
-            <div class="row"><button class="btn sign" data-open="pro" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="pro.html" target="_blank" rel="noopener">Abrir página</a></div>
-          </div>
+          <div class="pstage"><div class="shot"><img src="trabajos/asadero-pro.webp" alt="Portada de la demo Pro del asadero" loading="lazy"></div><div class="ph2"><img src="trabajos/m-pro.webp" alt="" loading="lazy"></div></div>
+          <div class="meta"><div class="txt"><div class="top"><span class="num">03 / 05</span><span class="tag">Demo · plan Pro</span></div><h3 class="wide">Asadero Tizón</h3><p>Video con scroll, carta con fotos que cambian y reseñas.</p><ul class="inc"><li>Video que avanza al bajar</li><li>Carta con fotos que cambian</li><li>Reseñas de Google</li><li class="gs">GSAP</li></ul></div><div class="row"><button class="btn sign" data-open="pro" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="pro.html" target="_blank" rel="noopener">Abrir página</a></div></div>
         </article>
         <article class="pn" data-key="premium">
-          <div class="shot"><img src="trabajos/asadero-premium.webp" alt="Portada de la demo Premium del asadero" loading="lazy"></div>
-          <div class="side">
-            <div class="ph2"><img src="trabajos/m-premium.webp" alt="" loading="lazy"></div>
-            <div class="num">04</div><span class="tag">Demo · plan Premium</span>
-            <h3 class="wide">Tizón Premium</h3><p>Español e inglés, reservas por WhatsApp y carta con QR para las mesas.</p><ul class="inc"><li>Botón ES / EN</li><li>Reservas por WhatsApp</li><li>Carta con QR</li><li class="gs">GSAP</li></ul>
-            <div class="row"><button class="btn sign" data-open="premium" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="premium.html" target="_blank" rel="noopener">Abrir página</a></div>
-          </div>
+          <div class="pstage"><div class="shot"><img src="trabajos/asadero-premium.webp" alt="Portada de la demo Premium del asadero" loading="lazy"></div><div class="ph2"><img src="trabajos/m-premium.webp" alt="" loading="lazy"></div></div>
+          <div class="meta"><div class="txt"><div class="top"><span class="num">04 / 05</span><span class="tag">Demo · plan Premium</span></div><h3 class="wide">Tizón Premium</h3><p>Español e inglés, reservas por WhatsApp y carta con QR para las mesas.</p><ul class="inc"><li>Botón ES / EN</li><li>Reservas por WhatsApp</li><li>Carta con QR</li><li class="gs">GSAP</li></ul></div><div class="row"><button class="btn sign" data-open="premium" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="premium.html" target="_blank" rel="noopener">Abrir página</a></div></div>
         </article>
         <article class="pn" data-key="basico">
-          <div class="shot"><img src="trabajos/asadero-basico.webp" alt="Portada de la demo Básica del asadero" loading="lazy"></div>
-          <div class="side">
-            <div class="ph2"><img src="trabajos/m-basico.webp" alt="" loading="lazy"></div>
-            <div class="num">05</div><span class="tag">Demo · plan Básico</span>
-            <h3 class="wide">Tizón Básico</h3><p>Una página sencilla y rápida: carta, WhatsApp y mapa.</p><ul class="inc"><li>Carta con precios</li><li>Botón de WhatsApp</li><li>Horario y mapa</li><li class="gs">GSAP</li></ul>
-            <div class="row"><button class="btn sign" data-open="basico" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="basico.html" target="_blank" rel="noopener">Abrir página</a></div>
-          </div>
+          <div class="pstage"><div class="shot"><img src="trabajos/asadero-basico.webp" alt="Portada de la demo Básica del asadero" loading="lazy"></div><div class="ph2"><img src="trabajos/m-basico.webp" alt="" loading="lazy"></div></div>
+          <div class="meta"><div class="txt"><div class="top"><span class="num">05 / 05</span><span class="tag">Demo · plan Básico</span></div><h3 class="wide">Tizón Básico</h3><p>Una página sencilla y rápida: carta, WhatsApp y mapa.</p><ul class="inc"><li>Carta con precios</li><li>Botón de WhatsApp</li><li>Horario y mapa</li><li class="gs">GSAP</li></ul></div><div class="row"><button class="btn sign" data-open="basico" data-cursor="Abrir">Vista rápida</button><a class="btn light" href="basico.html" target="_blank" rel="noopener">Abrir página</a></div></div>
         </article>
       </div>
     </div>
@@ -503,8 +497,7 @@ footer{background:var(--char);color:rgba(255,255,255,.6);overflow:hidden}
     chars.forEach(function(c, i){
       var r = rects[i]; if (!r) return;
       var d = Math.hypot(mx - r.x, my - r.y), t = Math.max(0, 1 - d/200);
-      c.style.fontWeight = Math.round(640 + t*260);
-      c.style.transform = 'translateY(' + (-t*7).toFixed(1) + 'px)';
+      c.style.transform = 'translateY(' + (-t*14).toFixed(1) + 'px) scale(' + (1 + t*.08).toFixed(3) + ')';
     });
   }
   if (fine && !reduce){
@@ -515,7 +508,7 @@ footer{background:var(--char);color:rgba(255,255,255,.6);overflow:hidden}
     addEventListener('resize', function(){ active = false; });
   } else {
     $('#hintTxt').textContent = 'Toque los teléfonos para abrirlos';
-    if (!reduce){ var tt = 0; (function wave(){ tt += .03; chars.forEach(function(c, i){ c.style.fontWeight = Math.round(760 + 130*Math.sin(tt*2 + i*.45)); }); requestAnimationFrame(wave); })(); }
+    if (!reduce){ var tt = 0; (function wave(){ tt += .03; chars.forEach(function(c, i){ c.style.transform = 'translateY(' + (4*Math.sin(tt*2 + i*.45)).toFixed(2) + 'px)'; }); requestAnimationFrame(wave); })(); }
   }
 
   /* ---------- Cursor propio ---------- */
