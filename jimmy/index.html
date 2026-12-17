@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Donde Jimmy — Hamburguesas al carbón en Piedecuesta</title>
+<meta name="description" content="Carta de Donde Jimmy en Piedecuesta: hamburguesas al carbón, perros, salchipapas, papas locas y picadas. Arma tu pedido y envíalo por WhatsApp.">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Donde Jimmy — carta y pedidos (muestra)">
+<meta property="og:description" content="Hamburguesas al carbón, perros y papas locas en Piedecuesta.">
+<meta property="og:image" content="https://kandresdiaz.github.io/demos/jimmy/img/fachada.webp">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="barra">
+  <a href="#inicio" class="marca"><img src="img/logo.webp" alt="Donde Jimmy, inicio" width="44" height="44"></a>
+  <nav aria-label="Carta">
+    <a href="#hamburguesas">Hamburguesas</a>
+    <a href="#perros">Perros</a>
+    <a href="#salchipapas">Salchipapas</a>
+    <a href="#locas">Papas locas</a>
+    <a href="#familiares">Familiares</a>
+    <a href="#picada">Picada</a>
+    <a href="#sandwich">Sándwich y pollo</a>
+    <a href="#bebidas">Bebidas</a>
+    <a href="#adicionales">Adicionales</a>
+    <a href="#local">El local</a>
+  </nav>
+  <i class="avance" aria-hidden="true"></i>
+</header>
+
+<main>
+<section id="inicio" class="portada">
+  <p class="muestra">Muestra</p>
+  <div class="arco">
+    <div class="foto"><img src="img/fachada.webp" alt="Local de Donde Jimmy: tres pisos en esquina, con letreros rojos"></div>
+  </div>
+  <div class="portada-texto">
+    <h1><span>Donde</span> <span>Jimmy</span></h1>
+    <p class="sub">Hamburguesas al carbón, perros y papas locas en Piedecuesta</p>
+    <img class="lema" src="img/lema.png" alt="Cocinamos con amor para que comas con tranquilidad" width="1530" height="378">
+    <div class="acciones">
+      <a class="boton" href="#hamburguesas">Armar mi pedido</a>
+      <a class="boton linea" href="https://wa.me/573132467078" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div>Al carbón &nbsp; Papa a la francesa incluida &nbsp; Al carbón &nbsp; Papa a la francesa incluida &nbsp; Al carbón &nbsp; Papa a la francesa incluida</div></div>
+
+<section id="hamburguesas" class="seccion piedra">
+  <canvas class="brasas" aria-hidden="true"></canvas>
+  <div class="cabeza"><h2>Hamburguesas al carbón</h2><p>Todas incluyen papa a la francesa</p></div>
+  <div class="fotos tres">
+    <img loading="lazy" src="img/hamburguesa-papas.webp" alt="Hamburguesa con papas a la francesa">
+    <img loading="lazy" src="img/hamburguesa-gaseosa.webp" alt="Hamburguesa alta con gaseosa y papas">
+    <img loading="lazy" src="img/hamburguesa-tocineta.webp" alt="Hamburguesa con tocineta y queso gratinado">
+  </div>
+  <div class="filtros" role="group" aria-label="Cuánta carne">
+    <button data-carne="0" aria-pressed="true">Todas</button>
+    <button data-carne="1" aria-pressed="false">1 carne</button>
+    <button data-carne="2" aria-pressed="false">Doble carne</button>
+    <button data-carne="3" aria-pressed="false">Triple carne</button>
+  </div>
+  <div class="rejilla" data-lista="hamburguesas"></div>
+</section>
+
+<section id="perros" class="seccion roja">
+  <div class="pasillo">
+    <div class="cabeza"><h2>Perros calientes</h2><p>Todos incluyen papa a la francesa</p></div>
+    <div class="riel" data-lista="perros"></div>
+    <div class="riel-barra" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section id="salchipapas" class="seccion piedra">
+  <div class="cabeza"><h2>Salchipapas</h2><p>¿Cuánta hambre hay?</p></div>
+  <div class="dos">
+    <div class="medidor">
+      <div class="ficha" id="ficha" aria-live="polite"></div>
+      <input type="range" id="hambre" min="0" max="5" step="1" value="0" aria-label="Tamaño de la salchipapa">
+      <div class="tallas" id="tallas"></div>
+    </div>
+    <div class="fotos una">
+      <img loading="lazy" src="img/papas-tocineta.webp" alt="Plato de papas con carne, queso y tocineta">
+    </div>
+  </div>
+</section>
+
+<section id="locas" class="seccion negra">
+  <div class="cabeza"><h2>Papas locas</h2><p>Todas incluyen papa a la francesa</p></div>
+  <div class="fotos una ancha"><img loading="lazy" src="img/plato-cargado.webp" alt="Papas cargadas con carne, salsas y aguacate"></div>
+  <div class="pila" data-lista="locas"></div>
+</section>
+
+<div class="cinta roja-c" aria-hidden="true"><div>Para compartir &nbsp; Para la familia &nbsp; Para compartir &nbsp; Para la familia &nbsp; Para compartir &nbsp; Para la familia</div></div>
+
+<section id="familiares" class="seccion piedra">
+  <div class="cabeza"><h2>Papas locas familiares</h2><p>Toca una para ver lo que trae</p></div>
+  <div class="acordeon" data-lista="familiares"></div>
+</section>
+
+<section id="picada" class="seccion carbon">
+  <div class="tabla">
+    <canvas class="brasas" aria-hidden="true"></canvas>
+    <div class="cabeza"><h2>Picada al carbón</h2></div>
+    <h3>Super Jimmy</h3>
+    <div class="personas" role="img" aria-label="Para 5 personas"><i></i><i></i><i></i><i></i><i></i><span>Para 5 personas</span></div>
+    <ul class="trae">
+      <li>Carne</li><li>Pechuga</li><li>Filete de cerdo</li><li>1 pernil</li><li>Chorizo</li><li>Papa francesa</li><li>Ensalada</li>
+    </ul>
+    <div class="cierre" data-lista="picada"></div>
+  </div>
+</section>
+
+<section id="sandwich" class="seccion piedra">
+  <div class="cabeza"><h2>Sándwich y pollo</h2></div>
+  <div class="rejilla tres-col" data-lista="sandwich"></div>
+</section>
+
+<section id="bebidas" class="seccion negra">
+  <div class="cabeza"><h2>Bebidas</h2><p>En jugos y granizadas, elige el sabor</p></div>
+  <div class="dos">
+    <ul class="bebidas" data-lista="bebidas"></ul>
+    <div class="fotos una"><img loading="lazy" src="img/granizado.webp" alt="Vaso de bebida con crema y chocolate"></div>
+  </div>
+</section>
+
+<section id="adicionales" class="seccion roja">
+  <div class="cabeza"><h2>Adicionales</h2><p>Toca para sumarle a tu pedido</p></div>
+  <div class="adicionales" data-lista="adicionales"></div>
+</section>
+
+<section id="local" class="seccion negra local">
+  <div class="cabeza"><h2>El local</h2><p>La esquina de los letreros rojos, tres pisos</p></div>
+  <div class="tira-marco">
+    <div class="tira">
+      <img loading="lazy" src="img/fachada-noche.webp" alt="Fachada de noche con las luces encendidas">
+      <img loading="lazy" src="img/salon.webp" alt="Salón con mesas y sillas rojas">
+      <img loading="lazy" src="img/carta.webp" alt="La carta de Donde Jimmy, en forma de hamburguesa">
+      <img loading="lazy" src="img/cumpleanos.webp" alt="Plato dulce con la frase Feliz cumpleaños">
+      <img loading="lazy" src="img/fachada.webp" alt="Fachada del local al atardecer">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.webp" alt="" width="96" height="96">
+  <img class="lema" loading="lazy" src="img/lema.png" alt="Cocinamos con amor para que comas con tranquilidad">
+  <a class="boton" href="https://wa.me/573132467078" target="_blank" rel="noopener">WhatsApp 313 246 7078</a>
+  <p class="redes">
+    <a href="https://www.instagram.com/dondejimmyoficial_/" target="_blank" rel="noopener">Instagram @dondejimmyoficial_</a>
+    <a href="https://www.facebook.com/search/top?q=donde%20jimmy%20piedecuesta" target="_blank" rel="noopener">Facebook Donde Jimmy</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Donde+Jimmy+Piedecuesta" target="_blank" rel="noopener">Cómo llegar (Google Maps)</a>
+  </p>
+  <p>Piedecuesta, Santander. Dirección y horario: <strong>por confirmar</strong>.</p>
+  <p class="nota-muestra">Muestra preparada para Donde Jimmy. Todavía no es su página oficial; las fotos son provisionales.</p>
+  <p class="verso">“Todo lo puedo en Cristo que me fortalece” <span>Filipenses 4:13</span></p>
+</footer>
+
+<button class="ver-pedido" id="verPedido" hidden><span id="cuenta"></span><b>Ver pedido</b><span id="total"></span></button>
+
+<dialog id="pedido" aria-labelledby="tituloPedido">
+  <form id="formPedido">
+    <div class="pedido-cabeza"><h2 id="tituloPedido">Tu pedido</h2><button type="button" id="cerrar" aria-label="Cerrar">✕</button></div>
+    <ul id="lineas"></ul>
+    <p class="suma">Total <strong id="total2"></strong></p>
+    <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+    <fieldset>
+      <legend>¿Cómo lo quieres?</legend>
+      <label><input type="radio" name="como" value="Domicilio" checked> Domicilio</label>
+      <label><input type="radio" name="como" value="Paso a recoger"> Paso a recoger</label>
+    </fieldset>
+    <label id="campoDir">Dirección<input name="direccion" required autocomplete="street-address"></label>
+    <label>Notas (sin cebolla, salsas aparte…)<textarea name="notas" rows="2"></textarea></label>
+    <button class="boton" type="submit">Enviar pedido por WhatsApp</button>
+    <p class="nota">Se abre WhatsApp con el mensaje listo. El valor del domicilio te lo confirman allá.</p>
+  </form>
+</dialog>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
